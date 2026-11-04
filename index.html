@@ -384,6 +384,34 @@ footer a{color:var(--muted)}
 .stat a{margin-top:auto;font-size:.82rem;color:var(--muted)}
 .facts b{font-size:1.45rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Sprint */
+.sprint-facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;padding:0;list-style:none}
+.sprint-facts li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:500;color:var(--head)}
+.rules{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media (max-width:980px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.rules{grid-template-columns:1fr}}
+.rules li{border-top:3px solid var(--blue);padding-top:12px}
+.rules b{display:block;font-family:var(--f-display);color:var(--head);margin-bottom:4px}
+.rules span{font-size:.93rem}
+.sp-table{margin-top:28px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.sp-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.1fr);gap:0;border-top:1px solid var(--line)}
+.sp-row:first-child{border-top:0}
+.sp-row>div{padding:16px 18px;font-size:.93rem;min-width:0}
+.sp-row.head>div{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-block:12px}
+.sp-row .ph b{display:block;font-family:var(--f-display);color:var(--head);font-size:1.02rem}
+.sp-row .ph span{font-family:var(--f-mono);font-size:.8rem;color:var(--blue)}
+.sp-row .ai{background:color-mix(in srgb,var(--blue) 7%,transparent)}
+.sp-row .hu{color:var(--head)}
+.sp-row .lbl{display:none;font-family:var(--f-mono);font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.sp-row .pp{display:block;margin-top:6px;font-size:.8rem;font-family:var(--f-mono);color:var(--blue)}
+@media (max-width:860px){.sp-row{grid-template-columns:1fr}.sp-row.head{display:none}.sp-row .lbl{display:block}.sp-row>div{padding:12px 18px}.sp-row .ph{padding-top:18px}}
+.human{margin-top:28px}
+.human .card{background:#12233F;border-color:#2A3D5E;color:var(--on-navy-2)}
+.human .card h3{color:var(--on-navy)}
+.human .card .n{font-family:var(--f-mono);font-size:.85rem;color:var(--blue-soft)}
+.sp-note{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:stretch}
+@media (max-width:860px){.sp-note{grid-template-columns:1fr}}
+.sp-note .card p{font-size:.95rem}
 </style>
 </head>
 <body>
@@ -625,6 +653,49 @@ footer a{color:var(--muted)}
     </div>
     <p class="note-s">Bei der Priorisierung kommen Engpässe und Einarbeitung zuerst: Weniger Erfahrene profitieren am meisten, im Kundendienst um 34 % (<a href="https://www.nber.org/papers/w31161">Stanford/MIT</a>). Alle Zahlen sind Studienwerte, keine Zusage für Ihren Betrieb.</p>
     <p class="remote">Remote first: höchstens ein Tag vor Ort pro Mandat. Das hält die Kosten tief.</p>
+  </div>
+</section>
+
+<section id="sprint">
+  <div class="wrap">
+    <p class="eyebrow">Der KI-Kaizen-Sprint</p>
+    <h2>Zehn Arbeitstage, ein Prozess, eine gemessene Zahl</h2>
+    <p class="lead">Der Sprint ist die kleinste vollständige Runde des Kreislaufs: von der Baseline bis zum Entscheid. Er ist kein Proof of Concept und kein Workshop mit Folien. Er endet mit einer Zahl und einem Entscheid. Und er lässt sich beliebig oft wiederholen, Prozess für Prozess.</p>
+    <ul class="sprint-facts"><li>10 Arbeitstage</li><li>1 Prozess, 1 Kennzahl</li><li>Baseline, Pilotmessung, Entscheid</li><li>Lernfall auch bei Abbruch</li></ul>
+
+    <h3 class="sub-h">Fünf Regeln, die nicht verhandelbar sind</h3>
+    <ol class="rules">
+      <li><b>Keine Baseline, kein Sprint</b><span>Ohne vorher gemessenen Ausgangswert starten wir nicht.</span></li>
+      <li><b>Ein Prozess, eine Kennzahl</b><span>Wer zwei Ziele verfolgt, misst keines.</span></li>
+      <li><b>Konservativ rechnen</b><span>Planwerte aus kontrollierten Studien, Prüfzeit und Nacharbeit abgezogen. Im Zweifel verwerfen.</span></li>
+      <li><b>Ablauf umbauen</b><span>Jeder Sprint verändert den Ablauf und hat einen festen Prüfschritt. Ein Tool zu verteilen reicht nicht.</span></li>
+      <li><b>Nichts wird still entfernt</b><span>Auch abgebrochene Sprints werden mit Begründung als Lernfall dokumentiert.</span></li>
+    </ol>
+
+    <h3 class="sub-h">Was KI im Sprint übernimmt, am Beispiel Claude</h3>
+    <p class="sub-p">Wir arbeiten in jedem Sprint selbst mit KI, zum Beispiel mit Claude von Anthropic. Die KI erstellt Entwürfe, Auswertungen und Unterlagen. Geprüft und entschieden wird von Menschen. Welche Daten in ein KI-Werkzeug dürfen, legen wir vorab mit Ihnen fest.</p>
+    <div class="sp-table" role="table" aria-label="Sprint-Phasen mit KI-Unterstützung">
+      <div class="sp-row head" role="row"><div role="columnheader">Phase</div><div role="columnheader">Was passiert</div><div role="columnheader">KI unterstützt, z. B. mit Claude</div><div role="columnheader">Bleibt beim Menschen</div></div>
+      <div class="sp-row" role="row"><div class="ph" role="cell"><span>Tag −5 bis 0</span><b>Vorspurt</b></div><div role="cell"><p class="lbl">Was passiert</p>Sponsor aus der Geschäftsleitung, verantwortliche Person, 3–5 Kandidaten nach Häufigkeit, Messbarkeit, Daten und Leidensdruck.</div><div class="ai" role="cell"><p class="lbl">KI unterstützt</p>Longlist aus Prozessdokumenten und Tickets vorstrukturieren, Kandidaten nach den Kriterien vorbewerten, Entwurf der Sprint-Charta.</div><div class="hu" role="cell"><p class="lbl">Bleibt beim Menschen</p>Auswahl des Prozesses, Unterschrift unter die Charta.</div></div>
+      <div class="sp-row" role="row"><div class="ph" role="cell"><span>Tag 1–2</span><b>Erfassen und abgrenzen</b></div><div role="cell"><p class="lbl">Was passiert</p>Ist-Ablauf, Schnittstellen, Ausnahmen. Messpunkt festlegen, bevor etwas gebaut wird.</div><div class="ai" role="cell"><p class="lbl">KI unterstützt</p>Prozessinterviews transkribieren, Prozesskarte aus Transkripten und Systemexporten, Dateninventar, Vorprüfung nach DSG und DSGVO.</div><div class="hu" role="cell"><p class="lbl">Bleibt beim Menschen</p>Freigabe von Messpunkt und Messmethode.</div></div>
+      <div class="sp-row" role="row"><div class="ph" role="cell"><span>Tag 3–4</span><b>Baseline messen</b></div><div role="cell"><p class="lbl">Was passiert</p>Stichprobe an echten Vorgängen, Nacharbeit und Kontrollzeit mitgemessen, Streuung dokumentiert.</div><div class="ai" role="cell"><p class="lbl">KI unterstützt</p>Systemdaten auswerten, Auffälligkeiten markieren, Streuung berechnen, Baseline in die Scorecard übertragen.</div><div class="hu" role="cell"><p class="lbl">Bleibt beim Menschen</p><b>Die Messung selbst:</b> beobachten, stoppen, nachfragen.</div></div>
+      <div class="sp-row" role="row"><div class="ph" role="cell"><span>Tag 5–6</span><b>Lösung und Werkzeug</b></div><div role="cell"><p class="lbl">Was passiert</p>Soll-Ablauf zuerst ohne Technik, mit Prüfschritt und Abbruchkriterium. Danach das einfachste passende Werkzeug.</div><div class="ai" role="cell"><p class="lbl">KI unterstützt</p>Varianten für den Soll-Ablauf, herstellerneutraler Tool-Vergleich, Risikoeinstufung nach EU AI Act, Prüfung von Anbieterverträgen, konservative Prognoserechnung.</div><div class="hu" role="cell"><p class="lbl">Bleibt beim Menschen</p>Design-Entscheid und Risikoakzeptanz.<span class="pp">Prüfpunkt 1</span></div></div>
+      <div class="sp-row" role="row"><div class="ph" role="cell"><span>Tag 7–8</span><b>Bauen und einrichten</b></div><div role="cell"><p class="lbl">Was passiert</p>Prototyp im echten Ablauf, mit echten Vorgängen. Die Anwenderinnen und Anwender bauen mit.</div><div class="ai" role="cell"><p class="lbl">KI unterstützt</p>Konfiguration und Arbeitsabläufe aufsetzen, Testfälle aus echten Vorgängen, Prüfregeln formulieren, Kurzanleitungen und Schulungsunterlagen.</div><div class="hu" role="cell"><p class="lbl">Bleibt beim Menschen</p>Der Prüfschritt im Ablauf, mit klarer Zuständigkeit.</div></div>
+      <div class="sp-row" role="row"><div class="ph" role="cell"><span>Tag 9</span><b>Pilotmessung</b></div><div role="cell"><p class="lbl">Was passiert</p>Dieselbe Messmethode wie bei der Baseline, inklusive Nacharbeit und Kontrollzeit.</div><div class="ai" role="cell"><p class="lbl">KI unterstützt</p>Vorher-nachher-Vergleich, Abweichungsanalyse, Ursachenhypothesen.</div><div class="hu" role="cell"><p class="lbl">Bleibt beim Menschen</p>Die Messung im Feld und die Beurteilung, ob eine Abweichung am Prozess oder am Werkzeug liegt.<span class="pp">Prüfpunkt 2</span></div></div>
+      <div class="sp-row" role="row"><div class="ph" role="cell"><span>Tag 10</span><b>Entscheid und Lernfall</b></div><div role="cell"><p class="lbl">Was passiert</p>Scorecard mit Prognose und gemessenem Ist, Entscheid im Sponsor-Termin, Lernfall dokumentiert.</div><div class="ai" role="cell"><p class="lbl">KI unterstützt</p>Bericht und Scorecard-Text, Lernfall-Eintrag für die Case-Bibliothek, Rollout-Checkliste oder Vorschläge zur Nachbesserung.</div><div class="hu" role="cell"><p class="lbl">Bleibt beim Menschen</p><b>Der Entscheid:</b> ausrollen, nachbessern oder abbrechen.</div></div>
+    </div>
+
+    <h3 class="sub-h">Drei Momente bleiben menschlich</h3>
+    <div class="grid g3 human">
+      <div class="card"><span class="n">1</span><h3>Messen im Feld</h3><p>In KMU bilden Systemdaten einen Ablauf selten vollständig ab. Seriös ist nur die Beobachtung echter Vorgänge. Eine KI liefert hier plausible Zahlen statt gemessener.</p></div>
+      <div class="card"><span class="n">2</span><h3>Den Ablauf mit den Menschen umbauen</h3><p>Ein neuer Ablauf ändert Gewohnheiten und Zuständigkeiten. Die KI kann ihn zeichnen. Überzeugen müssen Menschen.</p></div>
+      <div class="card"><span class="n">3</span><h3>Der Entscheid</h3><p>Ausrollen kostet Geld, abbrechen kostet Überwindung. Beides verantwortet die Geschäftsleitung, am Tag 10, auch wenn die Zahlen unbequem sind.</p></div>
+    </div>
+
+    <div class="sp-note">
+      <div class="card"><h3>Schnell heisst nicht gemessen</h3><p>KI macht Prozesskarten, Prognosen und Scorecards in Minuten, und alles wirkt stimmig. Genau darin liegt die Gefahr: Ein Pilot sieht überzeugend aus, ohne dass etwas gemessen wurde. Darum steht auf jeder Scorecard, wer wann mit welcher Methode gemessen hat. Solange nichts gemessen ist, steht dort «noch nicht gemessen». Der Sprint-Bericht zeigt pro Phase, was die KI erstellt hat und was Menschen geprüft haben.</p></div>
+      <div class="card"><h3>Vom Sprint zur eigenen Routine</h3><p>Im ersten Sprint führen wir. Im zweiten führen wir gemeinsam mit Ihrem KI-Beauftragten. Ab dem dritten führt die interne Person selbst, wir begleiten. So lernt sie die Methode im eigenen Betrieb.</p><p><b>Preis:</b> auf Anfrage.</p><div><a class="btn" data-goatcounter-click="anfrage-sprint" href="mailto:beratung@blu-brain.ch?subject=Anfrage%20KI-Kaizen-Sprint">Sprint anfragen</a></div></div>
+    </div>
   </div>
 </section>
 
