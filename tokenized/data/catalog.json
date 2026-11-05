@@ -1,0 +1,1170 @@
+{
+ "_hinweis": "Einzige Datenquelle der Academy-Seite. Neue Kurse, Cases und Angebote nur hier eintragen, dann tokenized/build.py laufen lassen. Status (neu, demnaechst, verfuegbar) und Werbebanner rechnet die Seite jeden Tag selbst aus dem Datum. Stripe-Zahlungslinks in 'stripe' eintragen, solange leer, fuehrt der Knopf auf die Vormerkung.",
+ "launch": "2027-01-01",
+ "contact": "rolf.schroeder@blu-brain.ch",
+ "payments": {
+  "provider": "stripe",
+  "_hinweis": "Je Kurs/Abo einen Stripe Payment Link in das Feld 'stripe' eintragen. portal = Link zum Stripe-Kundenportal (Kündigen, Rechnungen).",
+  "portal": ""
+ },
+ "email": {
+  "provider": "brevo",
+  "_hinweis": "Brevo-Formular mit Double-Opt-in anlegen und dessen Form-URL (https://...sibforms.com/serve/...) hier eintragen. Solange leer, öffnet das Formular eine vorbereitete E-Mail an contact.",
+  "form_action": ""
+ },
+ "books": [
+  {
+   "id": "band1",
+   "lang": "de",
+   "url": "https://amzn.eu/d/0gmFEJ7q",
+   "title": {
+    "de": "Das Quanten-Finanzsystem, Band 1",
+    "en": "Volume 1 (German edition)"
+   },
+   "text": {
+    "de": "Der Einstieg auf Deutsch: wie digitales Geld, Stablecoins und Tokenisierung das Finanzsystem verändern.",
+    "en": "The German-language introduction to digital money, stablecoins and tokenization."
+   }
+  },
+  {
+   "id": "band2",
+   "lang": "en",
+   "url": "https://amzn.eu/d/0hSsRV2z",
+   "title": {
+    "de": "Tokenized – The QFS: Practice and Strategies, Volume 2",
+    "en": "Tokenized – The QFS: Practice and Strategies, Volume 2"
+   },
+   "text": {
+    "de": "Praxis und Strategien auf Englisch, die Grundlage des Zertifikatslehrgangs.",
+    "en": "Practice and strategies, the backbone of the certificate programme."
+   }
+  }
+ ],
+ "tiers": [
+  {
+   "id": "lobby",
+   "name": {
+    "de": "Lobby",
+    "en": "Lobby"
+   },
+   "price": {
+    "de": "gratis",
+    "en": "free"
+   },
+   "per": {
+    "de": "mit E-Mail",
+    "en": "with email"
+   },
+   "for": {
+    "de": "Zum Reinschnuppern",
+    "en": "To look around"
+   },
+   "items": {
+    "de": [
+     "Erklärvideos und Glossar",
+     "Einstufungstest mit Empfehlung",
+     "1 Case pro Monat",
+     "Newsletter"
+    ],
+    "en": [
+     "Explainer videos and glossary",
+     "Placement test with recommendation",
+     "1 case per month",
+     "Newsletter"
+    ]
+   },
+   "stripe": ""
+  },
+  {
+   "id": "basic",
+   "name": {
+    "de": "Basic",
+    "en": "Basic"
+   },
+   "price": {
+    "de": "CHF 15",
+    "en": "CHF 15"
+   },
+   "per": {
+    "de": "pro Monat · CHF 150 pro Jahr",
+    "en": "per month · CHF 150 per year"
+   },
+   "for": {
+    "de": "Einsteiger: verstehen und teure Anfängerfehler vermeiden",
+    "en": "Beginners: understand and avoid costly beginner mistakes"
+   },
+   "items": {
+    "de": [
+     "Grundkurs und alle Praxis-Minikurse",
+     "1 neuer Einsteiger-Case pro Woche",
+     "KI-Tutor, 20 Fragen pro Monat",
+     "Fehler-Simulator auf dem Testnetz",
+     "Checkliste «Vor jeder Transaktion»",
+     "Monatsbriefing mit Betrugswarnungen"
+    ],
+    "en": [
+     "Foundation course and all practical mini-courses",
+     "1 new beginner case per week",
+     "AI tutor, 20 questions per month",
+     "Mistake simulator on a testnet",
+     "\"Before every transaction\" checklist",
+     "Monthly briefing with fraud alerts"
+    ]
+   },
+   "stripe": ""
+  },
+  {
+   "id": "advanced",
+   "name": {
+    "de": "Advanced",
+    "en": "Advanced"
+   },
+   "price": {
+    "de": "CHF 39",
+    "en": "CHF 39"
+   },
+   "per": {
+    "de": "pro Monat · CHF 390 pro Jahr",
+    "en": "per month · CHF 390 per year"
+   },
+   "for": {
+    "de": "Fachleute aus Bank, Treuhand und Vermögensverwaltung",
+    "en": "Professionals in banking, fiduciary and wealth management"
+   },
+   "items": {
+    "de": [
+     "Alles aus Basic",
+     "Zertifikatslehrgang, Prüfung im Jahresabo inklusive",
+     "Alle Cases mit Entscheidungsfragen",
+     "KI-Tutor unbegrenzt",
+     "Regulierungsradar alle 2 Wochen",
+     "Live-Case-Call pro Quartal"
+    ],
+    "en": [
+     "Everything in Basic",
+     "Certificate programme, exam included with annual plan",
+     "All cases with decision questions",
+     "Unlimited AI tutor",
+     "Regulatory radar every 2 weeks",
+     "Quarterly live case call"
+    ]
+   },
+   "featured": true,
+   "stripe": ""
+  },
+  {
+   "id": "champion",
+   "name": {
+    "de": "Champion",
+    "en": "Champion"
+   },
+   "price": {
+    "de": "CHF 99",
+    "en": "CHF 99"
+   },
+   "per": {
+    "de": "pro Monat · CHF 990 pro Jahr",
+    "en": "per month · CHF 990 per year"
+   },
+   "for": {
+    "de": "Unternehmer und Führungskräfte, die selbst umsetzen",
+    "en": "Entrepreneurs and leaders who implement"
+   },
+   "items": {
+    "de": [
+     "Alles aus Advanced",
+     "Profi-Masterclasses mit Live-Werkstatt",
+     "Lehrgang Stufe 3 mit Praxisprojekt",
+     "Monatlicher Champion-Call mit Rolf",
+     "Alle Simulationen inkl. Tokenisierung und AMM",
+     "20 % Rabatt auf individuelle Kurse"
+    ],
+    "en": [
+     "Everything in Advanced",
+     "Pro masterclasses with live workshop",
+     "Level 3 programme with practical project",
+     "Monthly Champion call with Rolf",
+     "All simulations incl. tokenization and AMM",
+     "20% off individual courses"
+    ]
+   },
+   "stripe": ""
+  }
+ ],
+ "offers": [
+  {
+   "id": "gruenderpreis",
+   "from": "2026-11-05",
+   "to": "2026-12-31",
+   "kind": "offer",
+   "title": {
+    "de": "Gründerpreis: erstes Jahr zum halben Preis",
+    "en": "Founder price: first year at half price"
+   },
+   "text": {
+    "de": "Für alle, die sich vor dem Start am 1. Januar 2027 auf die Warteliste setzen.",
+    "en": "For everyone who joins the waitlist before the launch on 1 January 2027."
+   },
+   "cta": "waitlist"
+  },
+  {
+   "id": "starterpaket",
+   "from": "2026-11-05",
+   "to": "2099-12-31",
+   "kind": "offer",
+   "title": {
+    "de": "Gratis-Starterpaket",
+    "en": "Free starter pack"
+   },
+   "text": {
+    "de": "Einstufungstest, Glossar als PDF und Checkliste Wallet-Sicherheit gegen E-Mail.",
+    "en": "Placement test, glossary PDF and wallet security checklist in exchange for your email."
+   },
+   "cta": "starter"
+  },
+  {
+   "id": "tueren-auf",
+   "from": "2027-01-01",
+   "to": "2027-01-31",
+   "kind": "news",
+   "title": {
+    "de": "Die Academy ist offen",
+    "en": "The Academy is open"
+   },
+   "text": {
+    "de": "Grundkurs, Zertifikatslehrgang, Praxis-Minikurse und die ersten 40 Cases sind freigeschaltet.",
+    "en": "Foundation course, certificate programme, practical mini-courses and the first 40 cases are live."
+   },
+   "cta": "catalog"
+  },
+  {
+   "id": "einzelthema-anrechnen",
+   "from": "2027-01-01",
+   "to": "2099-12-31",
+   "kind": "offer",
+   "title": {
+    "de": "Einzelthema ab CHF 9, beim Abo angerechnet",
+    "en": "Single topics from CHF 9, credited to a subscription"
+   },
+   "text": {
+    "de": "Wer innert 30 Tagen ein Abo bucht, bekommt den Preis gutgeschrieben.",
+    "en": "Book a subscription within 30 days and the price is credited."
+   },
+   "cta": "catalog"
+  }
+ ],
+ "courses": [
+  {
+   "code": "B1",
+   "tier": "basic",
+   "series": "core",
+   "release": "2027-01-01",
+   "lessons": {
+    "de": "8 Lektionen",
+    "en": "8 lessons"
+   },
+   "book": "band1",
+   "chapter": {
+    "de": "Band 1 · Band 2 Kap. 2",
+    "en": "Vol. 1 · Vol. 2 ch. 2"
+   },
+   "single": "CHF 90",
+   "stripe": "",
+   "title": {
+    "de": "Digitales Geld verstehen (Grundkurs)",
+    "en": "Understanding digital money (foundation course)"
+   },
+   "text": {
+    "de": "Was Stablecoins, Einlagen-Token und digitales Zentralbankgeld unterscheidet, einfach erklärt mit Quiz.",
+    "en": "What separates stablecoins, deposit tokens and central bank digital money, explained simply with quizzes."
+   }
+  },
+  {
+   "code": "B2",
+   "tier": "basic",
+   "series": "core",
+   "release": "2027-01-01",
+   "lessons": {
+    "de": "6 Lektionen",
+    "en": "6 lessons"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 15",
+    "en": "Vol. 2 ch. 15"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Sicher starten: Wallet, Seed Phrase, Betrugsmaschen",
+    "en": "Start safely: wallet, seed phrase, scams"
+   },
+   "text": {
+    "de": "Die wichtigsten Schutzregeln, bevor der erste Franken auf die Blockchain geht.",
+    "en": "The key safety rules before your first franc goes on-chain."
+   }
+  },
+  {
+   "code": "B3",
+   "tier": "basic",
+   "series": "core",
+   "release": "2027-02-01",
+   "lessons": {
+    "de": "5 Lektionen",
+    "en": "5 lessons"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 4",
+    "en": "Vol. 2 ch. 4"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "DeFi im Alltag: was bringt es mir?",
+    "en": "DeFi in everyday life: what's in it for me?"
+   },
+   "text": {
+    "de": "Zahlen, sparen, überweisen: wo DeFi heute nützt und wo nicht.",
+    "en": "Paying, saving, sending: where DeFi helps today and where it does not."
+   }
+  },
+  {
+   "code": "B4",
+   "tier": "basic",
+   "series": "core",
+   "release": "2027-01-01",
+   "lessons": {
+    "de": "10 kurze Lektionen",
+    "en": "10 short lessons"
+   },
+   "book": "band1",
+   "chapter": {
+    "de": "Band 1",
+    "en": "Vol. 1"
+   },
+   "single": "CHF 9",
+   "stripe": "",
+   "title": {
+    "de": "Das neue Geldsystem in 10 Begriffen",
+    "en": "The new money system in 10 terms"
+   },
+   "text": {
+    "de": "Der Minikurs für alle, die mitreden wollen, in je 5 Minuten.",
+    "en": "The mini-course for anyone who wants to join the conversation, 5 minutes each."
+   }
+  },
+  {
+   "code": "P1",
+   "tier": "basic",
+   "series": "practice",
+   "release": "2027-01-01",
+   "lessons": {
+    "de": "3–5 Lektionen à 10 Min.",
+    "en": "3–5 lessons, 10 min each"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 15",
+    "en": "Vol. 2 ch. 15"
+   },
+   "single": "CHF 9",
+   "stripe": "",
+   "title": {
+    "de": "Welches Wallet passt zu mir?",
+    "en": "Which wallet is right for me?"
+   },
+   "text": {
+    "de": "Nach Betrag, Nutzung und Erfahrung den passenden Wallet-Typ wählen, ohne Produktwerbung.",
+    "en": "Choose the right wallet type by amount, use and experience, with no product advertising."
+   }
+  },
+  {
+   "code": "P2",
+   "tier": "basic",
+   "series": "practice",
+   "release": "2027-01-01",
+   "lessons": {
+    "de": "3–5 Lektionen à 10 Min.",
+    "en": "3–5 lessons, 10 min each"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 15",
+    "en": "Vol. 2 ch. 15"
+   },
+   "single": "CHF 12",
+   "stripe": "",
+   "title": {
+    "de": "Mein erstes Wallet einrichten",
+    "en": "Setting up my first wallet"
+   },
+   "text": {
+    "de": "Schritt für Schritt auf dem Testnetz einrichten und testen, ohne echtes Geld.",
+    "en": "Set it up and test it step by step on a testnet, with no real money."
+   }
+  },
+  {
+   "code": "P3",
+   "tier": "basic",
+   "series": "practice",
+   "release": "2027-01-01",
+   "lessons": {
+    "de": "3–5 Lektionen à 10 Min.",
+    "en": "3–5 lessons, 10 min each"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 15",
+    "en": "Vol. 2 ch. 15"
+   },
+   "single": "CHF 9",
+   "stripe": "",
+   "title": {
+    "de": "Seed Phrase richtig aufbewahren",
+    "en": "Storing your seed phrase properly"
+   },
+   "text": {
+    "de": "Die Wiederherstellung sicher ablegen und prüfen. Schützt vor den zwei teuersten Fehlern.",
+    "en": "Store and verify your recovery phrase safely. Guards against the two most expensive mistakes."
+   }
+  },
+  {
+   "code": "P4",
+   "tier": "basic",
+   "series": "practice",
+   "release": "2027-01-01",
+   "lessons": {
+    "de": "3–5 Lektionen à 10 Min.",
+    "en": "3–5 lessons, 10 min each"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 2, 4",
+    "en": "Vol. 2 ch. 2, 4"
+   },
+   "single": "CHF 12",
+   "stripe": "",
+   "title": {
+    "de": "Stablecoins senden ohne Fehler",
+    "en": "Sending stablecoins without mistakes"
+   },
+   "text": {
+    "de": "Adresse, Netzwerk, Testbetrag und Gebühren prüfen, bevor man sendet.",
+    "en": "Check address, network, test amount and fees before you send."
+   }
+  },
+  {
+   "code": "P5",
+   "tier": "basic",
+   "series": "practice",
+   "release": "2027-01-01",
+   "lessons": {
+    "de": "3–5 Lektionen à 10 Min.",
+    "en": "3–5 lessons, 10 min each"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 15",
+    "en": "Vol. 2 ch. 15"
+   },
+   "single": "CHF 12",
+   "stripe": "",
+   "title": {
+    "de": "Betrug erkennen: die 10 häufigsten Maschen",
+    "en": "Spotting fraud: the 10 most common scams"
+   },
+   "text": {
+    "de": "Phishing, falscher Support, Renditeversprechen und Liebesbetrug erkennen.",
+    "en": "Recognise phishing, fake support, yield promises and romance scams."
+   }
+  },
+  {
+   "code": "P6",
+   "tier": "basic",
+   "series": "practice",
+   "release": "2027-01-15",
+   "lessons": {
+    "de": "3–5 Lektionen à 10 Min.",
+    "en": "3–5 lessons, 10 min each"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 15",
+    "en": "Vol. 2 ch. 15"
+   },
+   "single": "CHF 9",
+   "stripe": "",
+   "title": {
+    "de": "Börse oder Selbstverwahrung?",
+    "en": "Exchange or self-custody?"
+   },
+   "text": {
+    "de": "Vor- und Nachteile abwägen, mit dem Binance-Fall als Beispiel.",
+    "en": "Weigh the pros and cons, with the Binance case as an example."
+   }
+  },
+  {
+   "code": "P9",
+   "tier": "basic",
+   "series": "legal",
+   "release": "2027-01-25",
+   "lessons": {
+    "de": "4 Lektionen",
+    "en": "4 lessons"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 2.2, 17",
+    "en": "Vol. 2 ch. 2.2, 17"
+   },
+   "single": "CHF 12",
+   "stripe": "",
+   "title": {
+    "de": "Legal Basics einfach erklärt: KYC, AML, Travel Rule",
+    "en": "Legal basics made simple: KYC, AML, Travel Rule"
+   },
+   "text": {
+    "de": "Warum Plattformen einen Ausweis verlangen und was automatische Steuermeldungen bedeuten.",
+    "en": "Why platforms ask for ID and what automatic tax reporting means."
+   }
+  },
+  {
+   "code": "P7",
+   "tier": "basic",
+   "series": "practice",
+   "release": "2027-02-15",
+   "lessons": {
+    "de": "3–5 Lektionen à 10 Min.",
+    "en": "3–5 lessons, 10 min each"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 15",
+    "en": "Vol. 2 ch. 15"
+   },
+   "single": "CHF 19",
+   "stripe": "",
+   "title": {
+    "de": "Krypto und Steuern: das Wichtigste für CH und DE",
+    "en": "Crypto and tax: the essentials for Switzerland and Germany"
+   },
+   "text": {
+    "de": "Wissen, was zu deklarieren ist und wann man eine Fachperson braucht.",
+    "en": "Know what to declare and when you need an adviser."
+   }
+  },
+  {
+   "code": "P8",
+   "tier": "basic",
+   "series": "practice",
+   "release": "2027-02-15",
+   "lessons": {
+    "de": "3–5 Lektionen à 10 Min.",
+    "en": "3–5 lessons, 10 min each"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 12",
+    "en": "Vol. 2 ch. 12"
+   },
+   "single": "CHF 12",
+   "stripe": "",
+   "title": {
+    "de": "Tokenisierte Aktien und Fonds: was steckt dahinter?",
+    "en": "Tokenized shares and funds: what's behind them?"
+   },
+   "text": {
+    "de": "Angebote wie tokenisierte Geldmarktfonds einordnen, mit Fällen von Nasdaq und NYSE.",
+    "en": "Make sense of offers such as tokenized money market funds, with Nasdaq and NYSE cases."
+   }
+  },
+  {
+   "code": "A1",
+   "tier": "advanced",
+   "series": "core",
+   "release": "2027-01-01",
+   "lessons": {
+    "de": "6 Wochen · 30 Lektionen",
+    "en": "6 weeks · 30 lessons"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2",
+    "en": "Vol. 2"
+   },
+   "single": "CHF 890",
+   "stripe": "",
+   "certificate": true,
+   "title": {
+    "de": "Zertifikatslehrgang Tokenisierung und DeFi",
+    "en": "Certificate programme in tokenization and DeFi"
+   },
+   "text": {
+    "de": "Der Kernlehrgang mit Prüfung und Zertifikat. Danach 12 Monate Basic gratis.",
+    "en": "The core programme with exam and certificate. Includes 12 months of Basic afterwards."
+   }
+  },
+  {
+   "code": "A3",
+   "tier": "advanced",
+   "series": "legal",
+   "release": "2027-02-01",
+   "lessons": {
+    "de": "8 Lektionen · vierteljährlich aktualisiert",
+    "en": "8 lessons · updated quarterly"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 3, 9, 17",
+    "en": "Vol. 2 ch. 3, 9, 17"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Rechtsrahmen weltweit: EU, USA, Asien, Schweiz",
+    "en": "Global legal framework: EU, US, Asia, Switzerland"
+   },
+   "text": {
+    "de": "MiCA, GENIUS und CLARITY, Hongkong, Singapur, Japan und FINMA auf einen Blick.",
+    "en": "MiCA, GENIUS and CLARITY, Hong Kong, Singapore, Japan and FINMA at a glance."
+   }
+  },
+  {
+   "code": "A2",
+   "tier": "advanced",
+   "series": "core",
+   "release": "2027-03-01",
+   "lessons": {
+    "de": "6 Lektionen",
+    "en": "6 lessons"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 2.4, 8",
+    "en": "Vol. 2 ch. 2.4, 8"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Stablecoins, Einlagen-Token, CBDC im Detail",
+    "en": "Stablecoins, deposit tokens, CBDCs in depth"
+   },
+   "text": {
+    "de": "Wie die Modelle funktionieren, wer haftet und was Banken daraus machen.",
+    "en": "How the models work, who is liable and what banks are building with them."
+   }
+  },
+  {
+   "code": "A4",
+   "tier": "advanced",
+   "series": "core",
+   "release": "2027-04-01",
+   "lessons": {
+    "de": "6 Lektionen",
+    "en": "6 lessons"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 12",
+    "en": "Vol. 2 ch. 12"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Tokenisierung realer Werte: Anleihen, Fonds, Aktien, Forderungen",
+    "en": "Tokenizing real-world assets: bonds, funds, shares, receivables"
+   },
+   "text": {
+    "de": "Wie reale Werte auf die Blockchain kommen und was sich für Anleger ändert.",
+    "en": "How real assets come on-chain and what changes for investors."
+   }
+  },
+  {
+   "code": "A5",
+   "tier": "advanced",
+   "series": "core",
+   "release": "2027-05-01",
+   "lessons": {
+    "de": "5 Lektionen",
+    "en": "5 lessons"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 11",
+    "en": "Vol. 2 ch. 11"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Grenzüberschreitende Zahlungen: XRP, XLM, ISO 20022",
+    "en": "Cross-border payments: XRP, XLM, ISO 20022"
+   },
+   "text": {
+    "de": "Wie Zahlungen zwischen Ländern schneller werden, Thesen klar als Einschätzung gekennzeichnet.",
+    "en": "How payments between countries get faster, with theses clearly marked as the author's view."
+   }
+  },
+  {
+   "code": "A6",
+   "tier": "advanced",
+   "series": "core",
+   "release": "2027-06-01",
+   "lessons": {
+    "de": "5 Lektionen",
+    "en": "5 lessons"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 7, 10",
+    "en": "Vol. 2 ch. 7, 10"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Geopolitik des Geldes: USA, EU, China, BRICS",
+    "en": "The geopolitics of money: US, EU, China, BRICS"
+   },
+   "text": {
+    "de": "Wer welche Infrastruktur baut und was eine multipolare Geldordnung bedeutet.",
+    "en": "Who is building which infrastructure and what a multipolar monetary order means."
+   }
+  },
+  {
+   "code": "C2",
+   "tier": "champion",
+   "series": "core",
+   "release": "2027-01-01",
+   "lessons": {
+    "de": "6 Lektionen",
+    "en": "6 lessons"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 5, 14",
+    "en": "Vol. 2 ch. 5, 14"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "DeFi für Unternehmen: Treasury, Zahlungen, Finanzierung",
+    "en": "DeFi for companies: treasury, payments, financing"
+   },
+   "text": {
+    "de": "Wo Firmen heute Kosten und Zeit sparen und welche Risiken sie steuern müssen.",
+    "en": "Where companies save cost and time today and which risks they must manage."
+   }
+  },
+  {
+   "code": "C1",
+   "tier": "champion",
+   "series": "core",
+   "release": "2027-03-01",
+   "lessons": {
+    "de": "8 Wochen · Praxisprojekt",
+    "en": "8 weeks · practical project"
+   },
+   "book": "",
+   "chapter": {
+    "de": "",
+    "en": ""
+   },
+   "single": "CHF 1'490",
+   "stripe": "",
+   "certificate": true,
+   "title": {
+    "de": "Lehrgang Stufe 3: Unternehmerische Wertschöpfung mit KI und Token",
+    "en": "Level 3 programme: building value with AI and tokens"
+   },
+   "text": {
+    "de": "Vom eigenen Vorhaben zum tragfähigen Konzept, mit Zertifikat.",
+    "en": "From your own venture to a viable concept, with certificate."
+   }
+  },
+  {
+   "code": "C3",
+   "tier": "champion",
+   "series": "core",
+   "release": "2027-04-01",
+   "lessons": {
+    "de": "6 Lektionen · Praxisprojekt",
+    "en": "6 lessons · practical project"
+   },
+   "book": "",
+   "chapter": {
+    "de": "",
+    "en": ""
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Vom Business Case zum Token",
+    "en": "From business case to token"
+   },
+   "text": {
+    "de": "Ein eigenes Vorhaben mit Vorlage Schritt für Schritt durchdenken.",
+    "en": "Think a venture of your own through step by step with a template."
+   }
+  },
+  {
+   "code": "X1",
+   "tier": "champion",
+   "series": "pro",
+   "release": "2027-04-15",
+   "lessons": {
+    "de": "Masterclass · Live-Werkstatt",
+    "en": "Masterclass · live workshop"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 2",
+    "en": "Vol. 2 ch. 2"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Reserven selbst prüfen",
+    "en": "Checking reserves yourself"
+   },
+   "text": {
+    "de": "Berichte und Reservenachweise von Stablecoin-Emittenten lesen und bewerten.",
+    "en": "Read and assess stablecoin issuers' reports and reserve attestations."
+   }
+  },
+  {
+   "code": "C4",
+   "tier": "champion",
+   "series": "core",
+   "release": "2027-05-01",
+   "lessons": {
+    "de": "5 Lektionen",
+    "en": "5 lessons"
+   },
+   "book": "",
+   "chapter": {
+    "de": "",
+    "en": ""
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "DeFi-Börsen, AMM und Fair Value",
+    "en": "DeFi exchanges, AMMs and fair value"
+   },
+   "text": {
+    "de": "Wie Preise ohne Orderbuch entstehen und wann sie fair sind.",
+    "en": "How prices form without an order book and when they are fair."
+   }
+  },
+  {
+   "code": "X2",
+   "tier": "champion",
+   "series": "pro",
+   "release": "2027-05-10",
+   "lessons": {
+    "de": "Masterclass · Live-Werkstatt",
+    "en": "Masterclass · live workshop"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 15",
+    "en": "Vol. 2 ch. 15"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Protokoll- und Smart-Contract-Risiken",
+    "en": "Protocol and smart contract risk"
+   },
+   "text": {
+    "de": "Audits, Oracles und Hacks als Fallstudien, mit eigener Risikomatrix.",
+    "en": "Audits, oracles and hacks as case studies, with your own risk matrix."
+   }
+  },
+  {
+   "code": "X3",
+   "tier": "champion",
+   "series": "pro",
+   "release": "2027-05-20",
+   "lessons": {
+    "de": "Masterclass · Live-Werkstatt",
+    "en": "Masterclass · live workshop"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 1",
+    "en": "Vol. 2 ch. 1"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Kollateral-Management",
+    "en": "Collateral management"
+   },
+   "text": {
+    "de": "Krypto und tokenisierte Wertpapiere als Sicherheit, Beleihung und Liquidation.",
+    "en": "Crypto and tokenized securities as collateral, lending and liquidation."
+   }
+  },
+  {
+   "code": "C5",
+   "tier": "champion",
+   "series": "core",
+   "release": "2027-06-01",
+   "lessons": {
+    "de": "5 Lektionen",
+    "en": "5 lessons"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 6, 13",
+    "en": "Vol. 2 ch. 6, 13"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "KI-Agenten im Finanzsystem (DeFAI)",
+    "en": "AI agents in the financial system (DeFAI)"
+   },
+   "text": {
+    "de": "Was KI-Agenten heute im Finanzbereich dürfen, können und wo die Grenzen liegen.",
+    "en": "What AI agents in finance can and may do today, and where the limits are."
+   }
+  },
+  {
+   "code": "X4",
+   "tier": "champion",
+   "series": "pro",
+   "release": "2027-06-10",
+   "lessons": {
+    "de": "Masterclass · Live-Werkstatt",
+    "en": "Masterclass · live workshop"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 6",
+    "en": "Vol. 2 ch. 6"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Institutionelles DeFi",
+    "en": "Institutional DeFi"
+   },
+   "text": {
+    "de": "Zugangsbeschränkte Pools, KYC-Schichten und Verwahrung für Banken.",
+    "en": "Permissioned pools, KYC layers and custody for banks."
+   }
+  },
+  {
+   "code": "X5",
+   "tier": "champion",
+   "series": "legal",
+   "release": "2027-06-20",
+   "lessons": {
+    "de": "Masterclass · Live-Werkstatt",
+    "en": "Masterclass · live workshop"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 17",
+    "en": "Vol. 2 ch. 17"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Compliance für Profis",
+    "en": "Compliance for professionals"
+   },
+   "text": {
+    "de": "Bewilligungen, KYC- und AML-Prozesse, Travel Rule technisch, DAC8/CARF-Meldungen.",
+    "en": "Licences, KYC and AML processes, Travel Rule in practice, DAC8/CARF reporting."
+   }
+  },
+  {
+   "code": "X6",
+   "tier": "champion",
+   "series": "pro",
+   "release": "2027-07-01",
+   "lessons": {
+    "de": "Masterclass · Live-Werkstatt",
+    "en": "Masterclass · live workshop"
+   },
+   "book": "",
+   "chapter": {
+    "de": "",
+    "en": ""
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Tokenisierungs-Strukturen",
+    "en": "Tokenization structures"
+   },
+   "text": {
+    "de": "Rechtsform, Token-Design und Emission nach DLT-Gesetz CH und EU-Recht.",
+    "en": "Legal form, token design and issuance under Swiss DLT law and EU law."
+   }
+  },
+  {
+   "code": "X10",
+   "tier": "champion",
+   "series": "pro",
+   "release": "2027-07-15",
+   "lessons": {
+    "de": "5 Lektionen",
+    "en": "5 lessons"
+   },
+   "book": "",
+   "chapter": {
+    "de": "",
+    "en": ""
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Tokenisierungsplattformen wählen",
+    "en": "Choosing a tokenization platform"
+   },
+   "text": {
+    "de": "Neutrales Raster mit 9 Kriterien und vierteljährlichem Plattform-Radar, ohne Provisionen.",
+    "en": "A neutral 9-criteria grid and quarterly platform radar, with no commissions."
+   }
+  },
+  {
+   "code": "X7",
+   "tier": "champion",
+   "series": "pro",
+   "release": "2027-08-01",
+   "lessons": {
+    "de": "Masterclass · Live-Werkstatt",
+    "en": "Masterclass · live workshop"
+   },
+   "book": "",
+   "chapter": {
+    "de": "",
+    "en": ""
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Liquidität in AMMs",
+    "en": "Liquidity in AMMs"
+   },
+   "text": {
+    "de": "Preisbildung, Impermanent Loss und Fair-Value-Oracle.",
+    "en": "Price formation, impermanent loss and fair-value oracles."
+   }
+  },
+  {
+   "code": "X8",
+   "tier": "champion",
+   "series": "pro",
+   "release": "2027-09-01",
+   "lessons": {
+    "de": "Masterclass · Live-Werkstatt",
+    "en": "Masterclass · live workshop"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 11, 13",
+    "en": "Vol. 2 ch. 11, 13"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "Interoperabilität und ISO 20022",
+    "en": "Interoperability and ISO 20022"
+   },
+   "text": {
+    "de": "Wie Bank-Systeme und Blockchains zusammenfinden.",
+    "en": "How bank systems and blockchains connect."
+   }
+  },
+  {
+   "code": "X9",
+   "tier": "champion",
+   "series": "pro",
+   "release": "2027-10-01",
+   "lessons": {
+    "de": "10 Wochen · Abschluss-Masterclass",
+    "en": "10 weeks · capstone masterclass"
+   },
+   "book": "band2",
+   "chapter": {
+    "de": "Band 2 Kap. 12",
+    "en": "Vol. 2 ch. 12"
+   },
+   "single": "",
+   "stripe": "",
+   "title": {
+    "de": "RWA-Projekte strukturieren",
+    "en": "Structuring RWA projects"
+   },
+   "text": {
+    "de": "Projekte bewerten, auswählen und mit der passenden Plattform tokenisieren. Lernarbeit, keine echte Emission.",
+    "en": "Assess, select and tokenize projects on the right platform. A learning dossier, not a real issuance."
+   }
+  }
+ ],
+ "custom": {
+  "price": {
+   "de": "ab CHF 490 · Teams ab CHF 1'900",
+   "en": "from CHF 490 · teams from CHF 1,900"
+  },
+  "example": {
+   "de": "Beispiel: Sicherheitsstrategie und Fraud Prevention im DeFi-Space, 4 Wochen",
+   "en": "Example: security strategy and fraud prevention in DeFi, 4 weeks"
+  }
+ },
+ "cases": [
+  {
+   "date": "2026-11-05",
+   "tier": "advanced",
+   "title": {
+    "de": "DTCC und Morgan Stanley: tokenisierte Wertpapiere im Nachhandel",
+    "en": "DTCC and Morgan Stanley: tokenized securities in post-trade"
+   }
+  },
+  {
+   "date": "2026-11-05",
+   "tier": "basic",
+   "title": {
+    "de": "Was der Vorfallbericht von Binance für Kunden bedeutet",
+    "en": "What Binance's incident report means for customers"
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "tier": "advanced",
+   "title": {
+    "de": "Standard Chartered bringt Bankeinlagen in Hongkong auf die Blockchain",
+    "en": "Standard Chartered brings bank deposits on-chain in Hong Kong"
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "tier": "advanced",
+   "title": {
+    "de": "NYSE und die neue Rolle der Transfer Agents",
+    "en": "NYSE and the new role of transfer agents"
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "tier": "basic",
+   "title": {
+    "de": "Tether Q3: wie man einen Reservebericht liest",
+    "en": "Tether Q3: how to read a reserve report"
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "tier": "advanced",
+   "title": {
+    "de": "Hongkong handelt rund um die Uhr",
+    "en": "Hong Kong trades around the clock"
+   }
+  }
+ ]
+}
