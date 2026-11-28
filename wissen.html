@@ -237,6 +237,7 @@ footer a{color:var(--muted)}
 .posts{display:grid;gap:24px;margin-top:40px}
 .post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;align-items:center}
 @media (max-width:760px){.post{grid-template-columns:1fr}}
+.post.noimg{grid-template-columns:1fr;max-width:860px}
 .post img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
 .post .meta{font-family:var(--f-mono);font-size:.82rem;color:var(--muted)}
 .post h3{font-size:1.4rem;margin:6px 0 10px}
@@ -254,6 +255,9 @@ footer a{color:var(--muted)}
 .book .subt{font-size:1.15rem;color:var(--on-navy-2);margin-top:12px;max-width:52ch}
 .book ul{margin:18px 0 0;padding-left:20px}
 .book .fine{color:#A9B6CC}
+.book + .book{margin-top:56px;padding-top:56px;border-top:1px solid rgba(255,255,255,.12)}
+.cover-img{width:220px;height:auto;border-radius:6px 12px 12px 6px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+@media (max-width:760px){.cover-img{width:160px}}
 .empty{margin-top:20px;color:var(--muted);font-size:.95rem}
 .toc{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 28px;max-width:820px}
 .toc h2{font-size:1.25rem;margin:0 0 14px;max-width:none}
@@ -280,7 +284,7 @@ footer a{color:var(--muted)}
       <li><a href="wissen.html" aria-current="page">Wissen</a></li>
       <li><a href="index.html#kontakt">Kontakt</a></li>
     </ul>
-    <a class="btn" href="index.html#kontakt">Erstgespräch</a>
+    <a class="btn" href="index.html#erstgespraech">Erstgespräch</a>
   </div>
 </header>
 
@@ -306,6 +310,252 @@ footer a{color:var(--muted)}
   NEUER BEITRAG: Block unten kopieren, oben einfügen (neueste zuerst).
   Bild nach img/JJJJ-MM-TT-titel.jpg (max. 1200 px breit). Kein LinkedIn-Embed (Datenschutz), nur Link.
 -->
+      <article class="post noimg" id="produktion-schichtbuch">
+        <div>
+          <p class="meta"><time datetime="2026-11-27">27. November 2026</time> · LinkedIn</p>
+          <h3>KI in der Produktion: das Schichtbuch zuerst</h3>
+          <p>In vielen Betrieben stehen wertvolle Daten für KI nicht im System, sondern im Schichtbuch. Störungen, Rüstzeiten und Ausschuss werden dort festgehalten, aber selten ausgewertet. KI-Kaizen setzt genau hier an: Einträge nach Ursachen ordnen, wiederkehrende Störungen sichtbar machen und dann eine Ursache gezielt angehen, mit Messung des Stillstands vorher und nachher.</p>
+          <p>Massstab bleibt die Erfahrung der Leute an der Linie, die KI sortiert nur schneller. Wer mit den vorhandenen Notizen beginnt, braucht für den Start keine neuen Sensoren. Mehr dazu im <a href="index.html#vorgehen">Vorgehen</a>.</p>
+          <ul class="tags"><li>Produktion</li><li>Kaizen</li><li>Messung</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7532118916995809281" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post noimg" id="backoffice-start">
+        <div>
+          <p class="meta"><time datetime="2026-11-26">26. November 2026</time> · LinkedIn</p>
+          <h3>Der erste KI-Fall: im Backoffice beginnen</h3>
+          <p>Für den Einstieg eignet sich selten das spektakulärste Thema, sondern eine Routine, die jeden Tag anfällt. Im Backoffice gibt es davon viele: Rechnungsdaten erfassen und mit der Bestellung abgleichen, eingehende Anfragen vorsortieren und Antworten vorbereiten, Dokumente benennen, zuordnen und wiederfinden.</p>
+          <p>Solche Abläufe sind klar beschrieben, die eingesparte Zeit lässt sich messen, und ein Mensch prüft jedes Ergebnis. Wer hier das Messen lernt, hat eine gute Grundlage für alle weiteren KI-Fälle. Mehr dazu im <a href="index.html#vorgehen">Vorgehen</a>.</p>
+          <ul class="tags"><li>Backoffice</li><li>Automatisierung</li><li>Erster Anwendungsfall</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7531756909075398656" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="ablauf-zuerst">
+        <img src="img/2026-11-25-ablauf-zuerst.jpg" width="1200" height="1500" alt="Grafik: Erst der Ablauf, dann die KI. Aufzeichnen, ausmisten, erst dann KI" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-25">25. November 2026</time> · LinkedIn</p>
+          <h3>Erst der Ablauf, dann die KI</h3>
+          <p>KI beschleunigt einen Ablauf, verbessert ihn aber nicht von selbst. Ein umständlicher Prozess wird mit KI einfach schneller umständlich. Diese Erfahrung aus über 30 Jahren Prozessoptimierung in der Industrie steht hinter einer einfachen Reihenfolge im KI-Kaizen.</p>
+          <p>Zuerst den Ablauf aufzeichnen: wer macht was, in welcher Reihenfolge. Dann ausmisten, also doppelte Schritte und unnötige Freigaben streichen. Erst danach kommt KI dort zum Einsatz, wo tatsächlich Zeit verloren geht. Eine Stunde am Whiteboard erspart oft Wochen mit dem falschen Werkzeug. Mehr dazu im <a href="index.html#vorgehen">Vorgehen</a>.</p>
+          <ul class="tags"><li>Prozessoptimierung</li><li>Kaizen</li><li>Ablauf</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7531394221698625536" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="kaizen-zyklus">
+        <img src="img/2026-11-24-kaizen-zyklus.jpg" width="1200" height="1500" alt="Grafik: Kleine Schritte statt Grossprojekt. Ein Vorgang, zwei Wochen Test, eine Zahl" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-24">24. November 2026</time> · LinkedIn</p>
+          <h3>KI in Zwei-Wochen-Zyklen statt Grossprojekt</h3>
+          <p>Ein KI-Projekt, das nie abgeschlossen wird, spart keine Zeit. Der Kaizen-Gedanke hilft: viele kleine Verbesserungen statt eines grossen Wurfs. Konkret heisst das, einen einzelnen Vorgang wie Offerten oder Rechnungsprüfung zu wählen, ihn zwei Wochen im echten Alltag zu testen und eine Kennzahl vorher und nachher zu messen.</p>
+          <p>Danach wird entschieden: weiterführen, anpassen oder stoppen, und dann folgt der nächste Vorgang. Zehn solche Schritte bringen einem KMU in der Regel mehr als ein Grossprojekt ohne Ende. Mehr dazu im <a href="index.html#vorgehen">Vorgehen</a>.</p>
+          <ul class="tags"><li>Kaizen</li><li>Prozessoptimierung</li><li>Messung</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7531031865474854912" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="band2-robotik">
+        <img src="img/2026-11-23-band2-robotik.jpg" width="1200" height="1920" alt="Buchcover KI-Kaizen &amp; Robotics, Band 2 der Reihe KMU-Champions mit KI" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-23">23. November 2026</time> · LinkedIn</p>
+          <h3>Band 2 erschienen: KI-Kaizen &amp; Robotics</h3>
+          <p>Ab 20. Januar 2027 kann ein KMU, das selbst einen Cobot an eine Maschine anbaut, rechtlich als Hersteller gelten. Das ist einer der Gründe für den zweiten Band der Reihe, der jetzt als E-Book und Taschenbuch erhältlich ist.</p>
+          <p>Das Buch zeigt, was 2027 für KMU marktreif ist und was noch Pilot, was die EU-Maschinenverordnung und der AI Act für Schweizer Betriebe bedeuten und warum der Ablauf vor dem Roboter kommt. Dazu eine 12-Monats-Roadmap bis zum ersten gemessenen Ergebnis. Mehr zum Buch <a href="#band2">hier auf der Seite</a>.</p>
+          <ul class="tags"><li>Robotik</li><li>Cobot</li><li>Buch</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7530669423800741888" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="neukunden-liste">
+        <img src="img/2026-11-22-neukunden-liste.jpg" width="1200" height="1500" alt="Grafik: Nicht mehr Werbung, sondern die richtige Liste. Drei Schritte zur Neukundengewinnung mit KI" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-22">22. November 2026</time> · LinkedIn</p>
+          <h3>Neukundengewinnung mit KI: die richtige Liste</h3>
+          <p>Viele KMU wissen genau, was sie können, aber nicht, wer es als Nächstes braucht. Mehr Werbung hilft dabei selten. Der Beitrag zeigt drei Schritte: aus den besten Bestandskunden ein Profil des idealen Kunden ableiten, 100 bis 200 passende Firmen aus öffentlichen Quellen finden und je Zielgruppe eine eigene Botschaft formulieren.</p>
+          <p>Wichtig sind dabei klare Grenzen: keine Massenmails ohne Einwilligung (UWG) und keine gekauften Adresslisten. Die Erstansprache bleibt persönlich, denn Vertrauen entsteht im Gespräch. Mehr dazu im Angebot <a href="index.html#neukundengewinnung">Neukundengewinnung mit KI</a>.</p>
+          <ul class="tags"><li>Neukundengewinnung</li><li>Marktanalyse</li><li>UWG</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7530306871304441857" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="marktentscheid">
+        <img src="img/2026-11-21-marktentscheid.jpg" width="1200" height="1500" alt="Grafik: Marktentscheid nicht aus dem Bauch. KI-gestützte Markt- und Wettbewerbsanalyse für Schweizer KMU" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-21">21. November 2026</time> · LinkedIn</p>
+          <h3>Marktentscheide nicht aus dem Bauch</h3>
+          <p>Viele KMU entscheiden über neue Märkte, Produkte oder Kundengruppen aus dem Bauch, weil eine gründliche Analyse zu lange dauert und zu teuer ist. Mit KI lassen sich Wettbewerber, Preise und Angebote in Tagen statt Wochen erfassen.</p>
+          <p>Die Marktgrösse wird als Bandbreite angegeben, jede Zahl mit Quelle und Stand, und ein Mensch prüft jedes Ergebnis vor dem Entscheid. Die KI ersetzt das Urteil nicht, macht aber eine gute Entscheidungsgrundlage für KMU bezahlbar. Mehr dazu im neuen Angebot <a href="index.html#research">Neukundengewinnung und Marktanalyse mit KI</a>.</p>
+          <ul class="tags"><li>Marktanalyse</li><li>Neukundengewinnung</li><li>Angebot</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7529944617346269184" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="pilot-skalieren">
+        <img src="img/2026-11-20-pilot-skalieren.jpg" width="1200" height="1500" alt="Grafik: Pilot erfolgreich, Ausrollen noch nicht. Drei Bedingungen: Zahl, Team, Ablauf" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-20">20. November 2026</time> · LinkedIn</p>
+          <h3>Vom Pilot zum Alltag</h3>
+          <p>Ein gelungener KI-Pilot zeigt vor allem, dass er unter Pilotbedingungen funktioniert. Dort arbeiten die Motivierten, im Alltag alle. Im KI-Kaizen wird ein Fall darum erst ausgerollt, wenn der Nutzen über zwei Monatsreviews gegen die Baseline gemessen ist.</p>
+          <p>Dazu kommen zwei weitere Bedingungen: Ein zweites Team nutzt den Fall ohne Hilfe, und Anleitung, Verantwortung und Not-Aus sind schriftlich festgehalten. Als ersten Schritt empfiehlt der Beitrag, den besten KI-Fall einen Monat lang einem anderen Team zu geben.</p>
+          <ul class="tags"><li>Skalierung</li><li>Kaizen</li><li>Messen</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7529506650588614656" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="ki-agent-probezeit">
+        <img src="img/2026-11-19-ki-agent-probezeit.jpg" width="1200" height="1500" alt="Grafik: KI-Agent wie eine neue Mitarbeiterin in der Probezeit: zuerst Entwürfe, später allein nur bei kleinen, umkehrbaren Aufgaben, immer mit verantwortlicher Person und Not-Aus" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-19">19. November 2026</time> · LinkedIn (englisch)</p>
+          <h3>Ein KI-Agent in der Probezeit</h3>
+          <p>Ein KI-Agent arbeitet rund um die Uhr, braucht aber trotzdem eine Führung. Der Beitrag empfiehlt KMU, ihn wie eine neue Arbeitskraft in der Probezeit zu behandeln: Anfangs liefert er nur Entwürfe, und ein Mensch gibt alles frei.</p>
+          <p>Erst wenn die Ergebnisse gemessen und stabil sind, darf er kleine, umkehrbare Aufgaben allein erledigen. Immer gilt: eine verantwortliche Person mit Namen und ein Not-Aus. Erster Schritt ist eine einseitige Stellenbeschreibung, was der Agent allein tun darf und was nicht.</p>
+          <ul class="tags"><li>KI-Agenten</li><li>Verantwortung</li><li>KI-Regeln</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7529144229927763968" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="monatsreview">
+        <img src="img/2026-11-18-monatsreview.jpg" width="1200" height="1500" alt="Grafik: Monatsreview in 30 Minuten mit Zahl, Team und Entscheid (weiterführen, nachbessern, beenden)" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-18">18. November 2026</time> · LinkedIn</p>
+          <h3>30 Minuten Monatsreview für Ihre KI</h3>
+          <p>Viele KMU führen ein KI-Werkzeug ein und prüfen danach nie wieder, ob es sich lohnt. Im KI-Kaizen gibt es dafür einen festen Termin pro Monat: Wie steht die Kennzahl gegenüber der Baseline, was sagt das Team aus dem Alltag, und wie geht es weiter.</p>
+          <p>Am Ende steht ein klarer Entscheid: weiterführen, nachbessern oder beenden. Der erste Schritt ist einfach: den Termin für alle laufenden KI-Fälle in den Kalender setzen. Ein fester Termin bringt oft mehr als ein neues Werkzeug.</p>
+          <ul class="tags"><li>Kaizen</li><li>Messen</li><li>Führung</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7528781861423058944" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="ki-nutzen-messen">
+        <img src="img/2026-11-17-ki-nutzen-messen.jpg" width="1200" height="1500" alt="Grafik zum KMU Digital Pulse 2026: 44 % der Schweizer KMU sehen keinen klaren Nutzen von KI im Marketing, nur 21 % setzen sie ein" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-17">17. November 2026</time> · LinkedIn (englisch)</p>
+          <h3>Kein klarer Nutzen? Dann messen</h3>
+          <p>Laut KMU Digital Pulse 2026 (localsearch mit der Hochschule Luzern, 504 KMU, Mai 2026) sehen 44 % der Schweizer KMU keinen klaren Nutzen von KI im Marketing, nur 21 % setzen sie dort ein. Bei mittelgrossen Firmen sind es 49 %, bei Kleinstfirmen 18 %.</p>
+          <p>«Kein klarer Nutzen» heisst oft, dass noch niemand gemessen hat. Der Beitrag schlägt vor, eine einzelne Marketingaufgabe wie den monatlichen Newsletter vor und nach dem KI-Einsatz zu stoppen und nur zu behalten, was Zeit spart. Ein selbst gemessener Nutzen überzeugt mehr als jede Vorführung eines Anbieters.</p>
+          <ul class="tags"><li>Marketing</li><li>Messen</li><li>Studie</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7528419476422279169" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="ki-schlaegt-vor">
+        <img src="img/2026-11-16-ki-schlaegt-vor.jpg" width="1200" height="1500" alt="Grafik zum Eurobarometer Oktober 2026: Nur 2 % der KMU lassen KI allein entscheiden, 90 % sagen, ein Mensch entscheidet" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-16">16. November 2026</time> · LinkedIn</p>
+          <h3>Die KI schlägt vor, ein Mensch entscheidet</h3>
+          <p>Laut einer Eurobarometer-Befragung der EU-Kommission vom Oktober 2026 nutzen 42 % der KMU und mittelgrossen Firmen KI oder automatisierte Steuerung, meist begrenzt oder versuchsweise. Nur 2 % lassen die KI allein entscheiden, 90 % sagen, am Ende entscheidet ein Mensch.</p>
+          <p>Der Beitrag empfiehlt eine klare Arbeitsteilung: Die KI liefert Entwürfe, Prognosen und Prioritäten, ein Mensch gibt alles frei, was Kunden, Personal und Geld betrifft. Dazu wird gemessen, ob die Vorschläge besser werden. Diese Grenze schriftlich festzuhalten, ist eine gute erste KI-Regel.</p>
+          <ul class="tags"><li>KI-Regeln</li><li>Verantwortung</li><li>Studie</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7528057087365623809" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="baseline-stoppuhr">
+        <img src="img/2026-11-15-baseline-stoppuhr.jpg" width="1200" height="1500" alt="Grafik: Baseline mit der Stoppuhr. Ein Vorgang, zehn Durchläufe, eine Zahl: Median in Minuten plus Fehlerquote" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-15">15. November 2026</time> · LinkedIn (englisch)</p>
+          <h3>Baseline mit der Stoppuhr</h3>
+          <p>«KI macht uns schneller» hört man oft, aber wie viel schneller, weiss kaum jemand, weil vorher niemand gemessen hat. Dafür reicht eine Stoppuhr: ein Vorgang wie eine Offerte oder eine Rechnungsprüfung, zehn Durchläufe an normalen Tagen, als Ergebnis der Median in Minuten.</p>
+          <p>Nach dem Pilot wird genau gleich gemessen. Erst dann zeigt sich, ob sich der Fall lohnt. Der Beitrag nennt diese wenigen Stunden die günstigste Investition in jedes KI-Projekt.</p>
+          <ul class="tags"><li>Baseline</li><li>Messen</li><li>Kaizen</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7527770134988537856" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="ki-not-aus">
+        <img src="img/2026-11-14-ki-not-aus.jpg" width="1200" height="1500" alt="Grafik zur Bitkom-Umfrage vom 10.11.2026: 92 % wollen einen Not-Aus-Schalter für alle KI-Systeme" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-14">14. November 2026</time> · LinkedIn</p>
+          <h3>Ein Not-Aus für die KI</h3>
+          <p>In einer repräsentativen Bitkom-Umfrage vom 10.11.2026 mit 1006 Personen in Deutschland wünschen sich 92 % einen Not-Aus für KI-Systeme. Gleichzeitig sehen 56 % in KI eher eine Chance.</p>
+          <p>Für KMU leitet der Beitrag drei Vorkehrungen ab, bevor ein KI-Agent selbst Mails versendet oder Bestellungen auslöst: ein schnell auslösbarer Stopp, eine verantwortliche Person mit Namen und ein Rückweg, falls die KI ausfällt. Den Not-Aus sollte man einmal testen, bevor man ihn braucht.</p>
+          <ul class="tags"><li>KI-Sicherheit</li><li>KI-Agenten</li><li>Verantwortung</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7527407810289070080" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="ki-fall-beenden">
+        <img src="img/2026-11-13-ki-fall-beenden.jpg" width="1200" height="1500" alt="Grafik: Wann ein KI-Fall enden muss. Drei Signale zum Beenden: kein Effekt, zu teuer, keine Nutzung" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-13">13. November 2026</time> · LinkedIn (englisch)</p>
+          <h3>Wann ein KI-Fall enden muss</h3>
+          <p>Viele KI-Pilotprojekte scheitern nicht, sie enden einfach nie: Lizenzen laufen weiter, und niemand weiss, ob das Tool etwas bringt. Der Beitrag empfiehlt, schon vor dem Start drei Signale zum Beenden festzulegen.</p>
+          <p>Kein Effekt, wenn die Kennzahl nicht besser ist als vorher. Zu teuer, wenn Pflege und Kontrolle mehr Zeit kosten, als der Fall spart. Keine Nutzung, wenn das Team am Tool vorbei arbeitet. Einen Fall zu beenden ist kein Scheitern, sondern ein Führungsentscheid.</p>
+          <ul class="tags"><li>Prüfpunkte</li><li>Kennzahlen</li><li>Führung</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7526969965720236032" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post noimg" id="pilot-theater">
+        <div>
+          <p class="meta"><time datetime="2026-11-12">12. November 2026</time> · LinkedIn</p>
+          <h3>Schneller, aber nicht wahrer</h3>
+          <p>KI bereitet heute vieles vor: Prozesskarten, Prognosen, Scorecards. Ein Bericht kann dadurch überzeugend wirken, obwohl niemand gemessen hat. Der Beitrag nennt das Pilot-Theater.</p>
+          <p>Drei Dinge bleiben beim Menschen: messen am echten Vorgang, den Ablauf mit dem Team umbauen und entscheiden, ob ausgerollt, nachgebessert oder abgebrochen wird. Auf jede Auswertung gehört, wer wann wie gemessen hat.</p>
+          <ul class="tags"><li>Messen</li><li>Führung</li><li>Scorecard</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7526607422510256128" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post noimg" id="ki-sprint-zehn-tage">
+        <div>
+          <p class="meta"><time datetime="2026-11-11">11. November 2026</time> · LinkedIn</p>
+          <h3>KI-Projekte, die nie enden</h3>
+          <p>Ein Hydraulik-Hersteller aus Baden-Württemberg nutzt KI für Transkription und Normen-Recherche. Die Geschäftsleitung hält es für lohnend, Zahlen gibt es aber keine, weil vor dem Start niemand festgelegt hat, was gemessen wird (Zukunftszentrum Süd, März 2026).</p>
+          <p>Der Beitrag schlägt einen Sprint von 10 Arbeitstagen vor: ein Prozess, eine Kennzahl, eine Baseline vor dem Start. Am Tag 10 fällt ein Entscheid: ausrollen, nachbessern oder abbrechen. Auch ein Abbruch wird als Lernfall festgehalten.</p>
+          <ul class="tags"><li>Sprint</li><li>Messen</li><li>Kennzahlen</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7526245069499355136" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post noimg" id="buch-erschienen">
+        <div>
+          <p class="meta"><time datetime="2026-11-10">10. November 2026</time> · LinkedIn</p>
+          <h3>«KI-Kaizen» ist erschienen</h3>
+          <p>Band 1 der Reihe ist bei Amazon als E-Book erhältlich. Das Buch richtet sich an Geschäftsleitungen und Verantwortliche in KMU und beantwortet drei Fragen: wo anfangen, was KI wirklich bringt und wie es nicht beim Ausprobieren bleibt.</p>
+          <p>Die Kernaussage des Beitrags: KI im KMU scheitert selten an der Technik, sondern daran, dass niemand misst und niemand entscheidet. Dafür bietet das Buch einen Kreislauf in fünf Phasen, Scorecards und Prüfpunkte.</p>
+          <ul class="tags"><li>Buch</li><li>Kaizen</li><li>Unternehmensführung</li></ul>
+          <p><a class="ext" href="https://www.amazon.de/dp/B0HQXB131C" data-goatcounter-click="buch-amazon-beitrag" rel="noopener" target="_blank">Das Buch bei Amazon ↗</a> · <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7525882633843703808" rel="noopener" target="_blank">Beitrag auf LinkedIn lesen ↗</a></p>
+        </div>
+      </article>
+      <article class="post noimg" id="schatten-ki-sichtbar">
+        <div>
+          <p class="meta"><time datetime="2026-11-09">9. November 2026</time> · LinkedIn</p>
+          <h3>Schatten-KI sichtbar machen statt verbieten</h3>
+          <p>Der Energieversorger enercity stellte mit einer einfachen Umfrage fest, dass rund 400 KI-Agenten im Einsatz waren, von denen die IT nichts wusste. Statt durchzugreifen, baute das Unternehmen einen offiziellen Weg, der bequemer ist als der heimliche. Laut Podcast nutzen heute über 90 % Tools wie Copilot aktiv.</p>
+          <p>Für KMU empfiehlt der Beitrag drei Schritte: sichtbar machen mit einer kurzen Umfrage, kanalisieren über einen sicheren offiziellen Weg und verankern mit einer Seite Regeln und einer Messung vorher und nachher.</p>
+          <ul class="tags"><li>Schatten-KI</li><li>Führung</li><li>Erfassen</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7525512665012690944" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post noimg" id="ki-regel-eine-seite">
+        <div>
+          <p class="meta"><time datetime="2026-11-09">9. November 2026</time> · LinkedIn</p>
+          <h3>Eine KI-Regel, die auf eine Seite passt</h3>
+          <p>Laut AXA KMU-Arbeitsmarktstudie 2025 haben nur 23 % der Schweizer KMU unter 10 Mitarbeitenden geregelt, welche Daten in ein KI-Tool dürfen, über alle KMU sind es 34 %. Ein reines Verbot hilft wenig: Bei Red Hat führte eine strenge Richtlinie laut CIO zu mehr heimlicher Nutzung.</p>
+          <p>Der Beitrag schlägt eine Regel in drei Zeilen vor: was erlaubt ist, was tabu bleibt (Kunden-, Personaldaten, Geschäftsgeheimnisse) und wen man bei Unklarheit fragt.</p>
+          <ul class="tags"><li>Schatten-KI</li><li>Datenschutz</li><li>KI-Regeln</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7525474837734273025" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="buch-teaser">
+        <img src="img/2026-11-08-buch-teaser.jpg" width="1200" height="1500" alt="Buchcover KI-Kaizen: Wie KMU zum Champion werden von Dr. Rolf-Michael Schröder, erscheint am 9. November. Kreislauf statt Grossprojekt" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-08">8. November 2026</time> · LinkedIn</p>
+          <h3>Morgen erscheint «KI-Kaizen»</h3>
+          <p>Das Buch «KI-Kaizen: Wie KMU zum Champion werden» erscheint am 9. November. Es beantwortet Fragen, die sich KMU bei KI oft stellen: Wo anfangen, was bringt es wirklich, und wie bleibt es nicht beim Ausprobieren?</p>
+          <p>Der Inhalt: ein Kreislauf in fünf Phasen statt eines grossen Strategieprojekts, Scorecards mit Prognose und gemessenem Ist, die Rolle der KI-Beauftragten und Prüfpunkte, an denen ein Fall verworfen werden darf. Es ist Band 1 einer Reihe.</p>
+          <ul class="tags"><li>Buch</li><li>Kaizen</li><li>Unternehmensführung</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7525241702782136320" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="ki-scorecard">
+        <img src="img/2026-11-08-ki-scorecard.jpg" width="1200" height="1500" alt="Musterbeispiel einer KI-Scorecard: Offerten mit KI-Entwurf, Umsetzungsgrad nach Meilensteinen, Nutzen Prognose 6 Stunden pro Woche, gemessen 4,5 Stunden" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-08">8. November 2026</time> · LinkedIn</p>
+          <h3>Zwei Zahlen pro KI-Anwendungsfall</h3>
+          <p>Der Beitrag stellt die Scorecard vor: pro Anwendungsfall der Umsetzungsgrad, gemessen an festen Meilensteinen von der Baseline bis zur Verankerung, und der Nutzen mit Prognose und gemessenem Ist nebeneinander.</p>
+          <p>Im Musterbeispiel, Offerten mit KI-Entwurf, lag die Prognose bei 6 Stunden pro Woche, gemessen wurden 4,5 Stunden. Solange nichts gemessen ist, steht auf der Scorecard «noch nicht gemessen».</p>
+          <ul class="tags"><li>Scorecard</li><li>Messen</li><li>Kennzahlen</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7525082297956474881" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
+      <article class="post" id="gefuehlt-gemessen">
+        <img src="img/2026-11-07-gefuehlt-gemessen.jpg" width="1200" height="1500" alt="Vergleich gefühlt und gemessen: Entwickler schätzten sich mit KI rund 20 % schneller ein, gemessen waren sie 19 % langsamer (METR 2025, 16 Entwickler)" loading="lazy">
+        <div>
+          <p class="meta"><time datetime="2026-11-07">7. November 2026</time> · LinkedIn</p>
+          <h3>Gefühlt schneller, gemessen langsamer</h3>
+          <p>In einer randomisierten Studie von METR (2025) arbeiteten 16 erfahrene Softwareentwickler mit und ohne KI an Aufgaben aus ihren eigenen Projekten. Mit KI schätzten sie sich rund 20 % schneller ein, gemessen waren sie 19 % langsamer.</p>
+          <p>Die Studie betrifft die Softwareentwicklung, die Lehre gilt aber allgemein: Das Gefühl ist kein verlässlicher Massstab. Der Beitrag empfiehlt, die Ausgangszeit an fünf echten Vorgängen zu messen, nach vier Wochen gleich nachzumessen und erst dann zu entscheiden.</p>
+          <ul class="tags"><li>Messen</li><li>Produktivität</li><li>Studie</li></ul>
+          <a class="ext" href="https://www.linkedin.com/feed/update/urn:li:share:7524879314027257856" rel="noopener" target="_blank">Ganzen Beitrag auf LinkedIn lesen ↗</a>
+        </div>
+      </article>
       <article class="post" id="kaizen-kreislauf">
         <img src="img/2026-11-07-kaizen-kreislauf.jpg" width="1200" height="1500" alt="Kreislaufgrafik KI-Kaizen in fünf Phasen: Erfassen, Bewerten, Entscheiden, Umsetzen, Verankern, mit der oder dem KI-Beauftragten im Zentrum" loading="lazy">
         <div>
@@ -495,7 +745,7 @@ footer a{color:var(--muted)}
       <span class="cs">Wie KMU zum Champion werden</span>
     </div>
     <div>
-      <p class="eyebrow">Erscheint am 9. November 2026 · E-Book bei Amazon</p>
+      <p class="eyebrow">Erschienen am 9. November 2026 · E-Book bei Amazon</p>
       <h2>KI-Kaizen: Wie KMU zum Champion werden</h2>
       <p class="subt">KI-gestützte Unternehmensführung in kleinen Schritten: einführen, messen, verbessern.</p>
       <ul>
@@ -503,8 +753,23 @@ footer a{color:var(--muted)}
         <li>Wie ein interner KI-Beauftragter die Verbesserung im Betrieb verankert</li>
         <li>Nutzen ehrlich rechnen und messen, statt Anbieterversprechen zu glauben</li>
       </ul>
-      <div class="hero-actions"><a class="btn" data-goatcounter-click="anfrage-buch" href="mailto:beratung@blu-brain.ch?subject=Buch%20KI-Kaizen%3A%20Bitte%20benachrichtigen&amp;body=Bitte%20benachrichtigen%20Sie%20mich%2C%20sobald%20das%20Buch%20%C2%ABKI-Kaizen%3A%20Wie%20KMU%20zum%20Champion%20werden%C2%BB%20erscheint.">Benachrichtigen, wenn erschienen</a></div>
-      <p class="fine">Öffnet eine E-Mail an beratung@blu-brain.ch. Wir nutzen Ihre Adresse nur für diese eine Benachrichtigung und löschen sie danach. Kein Newsletter.</p>
+      <div class="hero-actions"><a class="btn" data-goatcounter-click="buch-amazon" href="https://www.amazon.de/dp/B0HQXB131C" rel="noopener" target="_blank">Bei Amazon ansehen ↗</a></div>
+      <p class="fine">Öffnet die Buchseite bei Amazon. Band 1 der Reihe «KMU-Champions mit KI».</p>
+    </div>
+  </div>
+  <div class="wrap book" id="band2">
+    <img class="cover-img" src="img/buch-band2-cover.jpg" width="500" height="800" alt="Buchcover Band 2: KI-Kaizen &amp; Robotics" loading="lazy">
+    <div>
+      <p class="eyebrow">Neu erschienen im November 2026 · E-Book und Taschenbuch bei Amazon</p>
+      <h2>KI-Kaizen &amp; Robotics</h2>
+      <p class="subt">The Next Level. KI und Robotik im KMU: in kleinen Schritten einführen, ehrlich messen, mit den Menschen im Betrieb.</p>
+      <ul>
+        <li>Was 2027 marktreif ist: Cobots, KI-Bildprüfung, mobile Roboter, und was noch Forschung ist</li>
+        <li>Was die EU-Maschinenverordnung ab 20. Januar 2027 und der AI Act für KMU bedeuten, auch für Schweizer Exporteure</li>
+        <li>Nutzen messen mit vier Reifestufen und der Kennzahl Rekonfigurationszeit, dazu eine 12-Monats-Roadmap</li>
+      </ul>
+      <div class="hero-actions"><a class="btn" data-goatcounter-click="buch2-amazon" href="https://amzn.eu/d/0gvnh3nn" rel="noopener" target="_blank">Bei Amazon ansehen ↗</a></div>
+      <p class="fine">Öffnet die Buchseite bei Amazon. Band 2 der Reihe «KMU-Champions mit KI».</p>
     </div>
   </div>
 </section>
@@ -513,8 +778,8 @@ footer a{color:var(--muted)}
 <section class="band">
   <div class="wrap">
     <h2>Lieber direkt im Gespräch?</h2>
-    <p class="lead">In 30 Minuten klären wir, wo KI in Ihrem Betrieb Zeit spart. Kostenlos und unverbindlich.</p>
-    <div class="hero-actions"><a class="btn" href="index.html#kontakt">Erstgespräch vereinbaren</a></div>
+    <p class="lead">In 20 Minuten klären wir, wo KI in Ihrem Betrieb Zeit spart. Kostenlos und unverbindlich.</p>
+    <div class="hero-actions"><a class="btn" href="index.html#erstgespraech">Erstgespräch anmelden</a></div>
   </div>
 </section>
 </main>
