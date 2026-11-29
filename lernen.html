@@ -22,6 +22,28 @@ a{color:var(--acc)}footer{margin-top:40px;color:var(--muted);font-size:.85rem}[h
 .panel{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;width:min(720px,calc(100% - 24px));max-height:62vh;overflow:auto;background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:18px 20px;z-index:11;box-shadow:0 10px 40px #0008}
 .panel h3{margin:0 0 .4em;color:var(--acc)}.panel .x{float:right;background:none;border:0;color:var(--muted);font-size:1.4rem;cursor:pointer}
 .ki{display:inline-block;background:var(--gold);color:#12233F;border-radius:4px;padding:0 6px;font-size:.75rem;font-weight:600}
+.btn2{background:transparent;border:1px solid var(--acc);color:var(--acc)}
+.navraum{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}.navraum .btn{margin-top:4px}
+.vid{margin:14px 0 18px}.vbox{position:relative;aspect-ratio:16/9;background:#0B1830;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vbox video{width:100%;height:100%;display:block;background:#0B1830}.vid figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
+.danach{margin:.5em 0 0;font-size:.95rem;color:var(--gold)}
+.vph{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}.vph-in{display:flex;gap:14px;align-items:center}
+.vph details{font-size:.92rem}.vph summary{cursor:pointer;color:var(--acc)}
+.ava{flex:none;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#12233F;display:grid;place-items:center;font:600 1.3rem 'Space Grotesk',sans-serif}
+#willkommen h2{margin-top:0;color:var(--gold)}
+.lrkopf{display:flex;gap:12px;flex-wrap:wrap}.lrkopf .k{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lrkopf .z{font:600 1.5rem 'Space Grotesk',sans-serif;color:var(--gold)}.abz{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px dashed var(--line);color:var(--muted);font-size:.85rem;margin-right:6px}
+.abz.an{background:var(--gold);border:0;color:#12233F;font-weight:600}
+.frage{font:600 1.12rem/1.45 'Space Grotesk',sans-serif}.rf{display:flex;gap:10px}.rf .btn{flex:1}
+.bl{display:grid;gap:8px}.bk{display:flex;justify-content:space-between;gap:10px;text-align:left;background:#0F1D36;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;cursor:pointer}.bk:hover{border-color:var(--acc)}.bk .st{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.opts{display:grid;gap:8px}.opt{text-align:left;background:#0F1D36;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font:inherit;cursor:pointer}.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{border-color:#7FD99A;background:#143A2A}.opt.f{border-color:#FF9C8F;background:#3A1D22}
+.thomas{display:flex;gap:12px;align-items:flex-start;background:#0F1D36;border:1px solid var(--gold);border-radius:10px;padding:12px;margin:12px 0}.thomas .ava{width:38px;height:38px;font-size:1.1rem}
+.karte{background:#F4F1E8;color:#12233F;border-radius:12px;padding:22px 18px;font:600 1.15rem/1.4 'Space Grotesk',sans-serif;text-align:center;margin:8px 0 12px;min-height:96px;display:grid;place-items:center}
+.amp{display:flex;gap:8px}.ab{flex:1;border:2px solid transparent;border-radius:10px;padding:12px 4px;font:600 1rem 'Space Grotesk',sans-serif;cursor:pointer;color:#12233F}
+.ab.gruen{background:#7FD99A}.ab.gelb{background:#F2D27A}.ab.rot{background:#FF9C8F}.ab:disabled{opacity:.45;cursor:default}.ab.sel{opacity:1;border-color:#fff}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--gold);color:#12233F;padding:10px 18px;border-radius:999px;font-weight:600;z-index:20}
+.hinweis{border-left:4px solid var(--gold);padding:.3em .9em;color:var(--muted);font-size:.92rem}
 </style></head><body><div class="wrap">
 <div class="eyebrow">BLU BRAIN · KI-Academy · Lernbereich</div>
 <section id="login"><h1>Willkommen im Lernbereich</h1>
@@ -31,6 +53,8 @@ a{color:var(--acc)}footer{margin-top:40px;color:var(--muted);font-size:.85rem}[h
 <p class="muted">Testphase bis 28.11.2026. Der Login per E-Mail folgt.</p></section>
 <div id="kurs" hidden>
 <h1>KI-Grundkompetenz (Stufe 1)</h1><p class="muted">Kurs ki-101 · Lektion 1 von 4 · ca. 40 Minuten</p>
+<p class="navraum"><button class="btn btn2" data-raum="1">Mein Lernraum: Tagesfrage, Quiz, Spiel</button></p>
+<div id="willkommen" class="card" hidden></div>
 <div id="wowaren" class="card wowaren" hidden></div>
 <main class="lekt card" id="lekt" data-kurs="ki-101" data-art="lektion" data-lektion="1" data-titel="Was KI kann und was nicht"><h2 id="lernziele">Lernziele</h2>
 <p>Nach dieser Lektion können Sie 1. in eigenen Worten erklären, wie ein
@@ -39,6 +63,7 @@ Sprachmodell (z. B. ChatGPT, Claude, Copilot) zu seiner Antwort kommt,
 Arbeitsalltag nennen, 3. entscheiden, welche Aufgaben im eigenen Betrieb
 sich für KI eignen und welche nicht.</p>
 <h2 id="was-ist-ki-im-büroalltag">1. Was ist «KI» im Büroalltag?</h2>
+<div class="vslot" data-v="1"></div>
 <p>Wenn heute von KI die Rede ist, sind meistens
 <strong>Sprachmodelle</strong> gemeint. Sie wurden mit sehr grossen
 Mengen Text trainiert und haben gelernt, welches Wort mit hoher
@@ -49,6 +74,7 @@ menschlichen Sinn. Es erzeugt eine wahrscheinliche Antwort. Meistens ist
 sie brauchbar, manchmal klingt sie überzeugend und ist trotzdem
 falsch.</p>
 <h2 id="wo-ki-stark-ist">2. Wo KI stark ist</h2>
+<div class="vslot" data-v="2"></div>
 <ul>
 <li><strong>Entwürfe:</strong> Briefe, Offerten-Texte, Stelleninserate,
 Protokolle in Minuten statt Stunden.</li>
@@ -60,6 +86,7 @@ vereinfachen, in andere Sprachen übertragen.</li>
 Fragen für ein Kundengespräch.</li>
 </ul>
 <h2 id="wo-ki-schwach-ist">3. Wo KI schwach ist</h2>
+<div class="vslot" data-v="3"></div>
 <ul>
 <li><strong>Fakten und Zahlen:</strong> KI kann Quellen, Zahlen und
 Paragraphen erfinden («Halluzination»).</li>
@@ -73,6 +100,7 @@ häufiger, als die sichere Sprache vermuten lässt.</li>
 </ul>
 <h2 id="die-faustregel-für-den-betrieb">4. Die Faustregel für den
 Betrieb</h2>
+<div class="vslot" data-v="4"></div>
 <blockquote>
 <p><strong>KI liefert den Entwurf, der Mensch prüft und
 entscheidet.</strong></p>
@@ -82,6 +110,7 @@ wenig kostet (Entwurf eines Briefs). Ungeeignet ohne sorgfältige Prüfung
 sind Aufgaben, bei denen ein Fehler teuer oder heikel ist
 (Lohnabrechnung, rechtliche Auskunft, medizinische Angaben).</p>
 <h2 id="beispiel-aus-einem-kmu">5. Beispiel aus einem KMU</h2>
+<div class="vslot" data-v="5"></div>
 <p>Eine Schreinerei mit 12 Mitarbeitenden lässt Offerten-Begleittexte
 von einer KI vorformulieren. Preise und Masse trägt weiterhin die
 Projektleiterin aus der eigenen Kalkulation ein. Der Text ist schneller
@@ -98,14 +127,479 @@ Daten).</p>
 </main>
 <section id="test" data-art="test"><h2 id="test-h">Test zu Lektion 1</h2><p class="muted">Bestanden ab 80 % (mindestens 4 von 5 richtig). Ihre Antworten bleiben in diesem Browser gespeichert.</p>
 <form id="quiz" class="card"><fieldset><legend>1. Wie kommt ein Sprachmodell zu seiner Antwort?</legend><label><input type="radio" name="q0" value="0"> Es schlägt die Antwort in einer geprüften Datenbank nach</label><label><input type="radio" name="q0" value="1"> Es erzeugt die wahrscheinlichste Fortsetzung eines Textes</label><label><input type="radio" name="q0" value="2"> Es fragt im Hintergrund einen Experten</label></fieldset><fieldset><legend>2. Eine KI nennt Ihnen einen Gesetzesartikel mit Nummer. Was tun Sie?</legend><label><input type="radio" name="q1" value="0"> Direkt in die Kundenmail übernehmen</label><label><input type="radio" name="q1" value="1"> In der Originalquelle nachprüfen, bevor Sie ihn verwenden</label><label><input type="radio" name="q1" value="2"> Die KI fragen, ob sie sicher ist, und dann übernehmen</label></fieldset><fieldset><legend>3. Wofür eignet sich KI im Büro besonders gut?</legend><label><input type="radio" name="q2" value="0"> Einen ersten Entwurf eines Kundenbriefs schreiben</label><label><input type="radio" name="q2" value="1"> Die Lohnabrechnung ohne Kontrolle erstellen</label><label><input type="radio" name="q2" value="2"> Verbindliche Rechtsauskünfte geben</label></fieldset><fieldset><legend>4. Wer trägt die Verantwortung für einen Text, den Sie mit KI erstellt und verschickt haben?</legend><label><input type="radio" name="q3" value="0"> Der Anbieter der KI</label><label><input type="radio" name="q3" value="1"> Niemand, weil die KI ihn geschrieben hat</label><label><input type="radio" name="q3" value="2"> Sie bzw. Ihr Betrieb</label></fieldset><fieldset><legend>5. Welche Faustregel gilt im Betrieb?</legend><label><input type="radio" name="q4" value="0"> KI entscheidet, der Mensch führt aus</label><label><input type="radio" name="q4" value="1"> KI liefert den Entwurf, der Mensch prüft und entscheidet</label><label><input type="radio" name="q4" value="2"> KI nur nutzen, wenn niemand es merkt</label></fieldset><button class="btn" type="submit">Auswerten</button><p id="res" aria-live="polite"></p></form></section>
+<p class="navraum"><button class="btn btn2" data-raum="1">Weiter üben im Lernraum</button></p>
 <p class="muted"><strong>Wichtiger Hinweis:</strong> Diese Lektion vermittelt Grundwissen und ist keine Rechtsberatung. Tool-Namen sind Beispiele, keine Empfehlung. Lektionen 2 bis 4 folgen.</p>
 </div>
+<section id="raum" hidden>
+<p class="navraum"><button class="btn btn2" data-raum="0">← Zurück zur Lektion</button></p>
+<h1>Mein Lernraum</h1><p class="muted">Kurs ki-101 · Üben mit Tagesfrage, Blitz-Quiz und Ampel-Spiel</p>
+<div class="lrkopf"><div class="k"><div class="muted">Punkte</div><div class="z" id="lr-punkte">0</div></div><div class="k"><div class="muted">Lernserie</div><div class="z" id="lr-serie">0 Tage</div></div><div class="k"><div class="muted">Abzeichen (Tage am Stück)</div><div id="lr-abz" style="margin-top:6px"></div></div></div>
+<div class="card"><h2 style="margin-top:0">Tagesfrage: Richtig oder falsch?</h2><div id="lr-tf"></div><p class="muted">10 Punkte bei richtig, 3 fürs Mitmachen. Jeden Tag eine neue Frage.</p></div>
+<div class="card"><h2 style="margin-top:0">Blitz-Quiz je Abschnitt</h2><div id="lr-blitz"></div></div>
+<div class="card"><h2 style="margin-top:0">Ampel-Spiel: Grün, Gelb oder Rot?</h2><div id="lr-spiel"></div></div>
+<p class="hinweis">Die Übungen ersetzen nicht die Tests der Lektionen. Ihr Fortschritt wird nur in diesem Browser gespeichert: keine Anmeldung, kein Server-Speicher, kein Tracking.</p>
+<p><button class="btn btn2" id="lr-begr">Begrüssung von Thomas nochmals ansehen</button> <button class="btn btn2" id="lr-reset">Fortschritt zurücksetzen</button></p>
+</section>
+<div id="lr-toast" class="toast" hidden></div>
 <footer>BLU BRAIN GmbH · Delsbergerallee 78, 4053 Basel · <a href="https://blu-brain.ch">blu-brain.ch</a></footer></div>
 
 <div id="panel" class="panel" role="dialog" aria-live="polite" hidden><button class="x" aria-label="Schliessen" onclick="closeP()">×</button><div id="pbody"></div></div>
 <nav class="term" id="term" hidden aria-label="Terminal am Platz"><span class="wo" id="wo"></span>
 <button data-t="frage">Frage</button><button data-t="einfacher" class="nt">Einfacher</button><button data-t="vertiefen" class="nt">Vertiefen</button><button data-t="notiz" class="nt">Notiz</button><button data-t="pause">Pause</button></nav>
 <script type="application/json" id="terminal-hilfe">{"1. Was ist «KI» im Büroalltag?": {"kurz": "Ein Sprachmodell rechnet aus, welches Wort wahrscheinlich als nächstes kommt. Es weiss nichts, es formuliert.", "einfacher": "<p>Stellen Sie sich eine sehr belesene Hilfskraft vor, die Millionen von\nTexten gesehen hat. Wenn Sie ihr einen Satz anfangen, ergänzt sie ihn\nso, wie es meistens weitergeht. Genau so arbeitet ein Sprachmodell. Es\nsucht nicht im Internet nach der richtigen Antwort und schaut nicht in\nIhren Ordnern nach. Es schreibt das, was am besten passt. Darum klingt\ndie Antwort fast immer gut. Ob sie stimmt, ist eine andere Frage. Das\nprüfen Sie.<\/p>", "vertiefen": "<p>Heutige Sprachmodelle beruhen auf der «Transformer»-Architektur\n(Vaswani et al., «Attention Is All You Need», 2017). Texte werden in\nkleine Einheiten, sogenannte Tokens, zerlegt; das Modell berechnet für\njedes nächste Token eine Wahrscheinlichkeit. Nach dem Grundtraining auf\ngrossen Textmengen werden die Modelle mit menschlichem Feedback\nnachtrainiert, damit sie hilfreich und höflich antworten. Wichtig für\nden Betrieb: Das Wissen des Modells endet an einem Stichtag\n(Wissensstand). Neuere Informationen kennt es nur, wenn eine Websuche\noder Ihre eigenen Dokumente angebunden sind. Manche Tools tun das\nautomatisch, andere nicht. Prüfen Sie deshalb bei jedem Tool, ob es\naktuelle Quellen nutzt und ob es diese angibt. Ausnahme: Spezialisierte\nSysteme (z. B. Bilderkennung in der Qualitätskontrolle) funktionieren\nanders, sind aber nicht Thema dieses Kurses.<\/p>"}, "2. Wo KI stark ist": {"kurz": "KI ist stark bei Entwürfen, Zusammenfassungen, Umformulierungen und Ideen, also überall, wo Sprache die Hauptarbeit ist.", "einfacher": "<p>Alles, was Sie sonst tippen, umschreiben oder kürzen, kann KI\nschneller. Ein Beispiel: Sie haben eine lange, verärgerte Kundenmail.\nDie KI fasst in drei Sätzen zusammen, was der Kunde will, und schlägt\neine freundliche Antwort vor. Sie lesen die Antwort, passen sie an und\nschicken sie ab. Sie sparen Zeit beim Schreiben, die Entscheidung bleibt\nbei Ihnen.<\/p>", "vertiefen": "<p>Eine viel zitierte Feldstudie mit über 5’000\nKundendienst-Mitarbeitenden fand mit KI-Assistent im Schnitt rund 14 %\nmehr gelöste Fälle pro Stunde, bei Neulingen deutlich mehr, bei sehr\nErfahrenen kaum (Brynjolfsson, Li, Raymond, «Generative AI at Work»,\nNBER Working Paper 31161, 2023). Das zeigt zwei Dinge: Der Nutzen ist\nreal, aber nicht bei allen gleich gross, und er entsteht vor allem bei\nwiederkehrenden Sprachaufgaben. Für ein KMU heisst das: Messen Sie\nvorher und nachher, statt auf Durchschnittswerte aus Studien zu\nvertrauen. Wie das geht, lernen Sie in Stufe 2 (KI-Beauftragte/r).\nGrenze: Studienergebnisse aus grossen Callcentern lassen sich nicht eins\nzu eins auf einen Betrieb mit zehn Personen übertragen.<\/p>"}, "3. Wo KI schwach ist": {"kurz": "KI kann Fakten erfinden, kennt Ihren Betrieb nicht und haftet nicht. Zahlen und Quellen immer selbst prüfen.", "einfacher": "<p>Eine KI gibt fast nie zu, dass sie etwas nicht weiss. Fehlt ihr eine\nAngabe, erfindet sie oft eine, die echt aussieht: eine Telefonnummer,\neinen Paragraphen, einen Preis. Das nennt man «Halluzination». Ausserdem\nkennt sie Ihre Kunden, Preise und Abläufe nicht, solange Sie ihr diese\nnicht geben. Faustregel: Jede Zahl und jede Quelle aus der KI wird vor\ndem Weitergeben nachgeschaut.<\/p>", "vertiefen": "<p>Halluzinationen sind kein seltener Programmfehler, sondern folgen aus\nder Funktionsweise: Ein Modell wird darauf trainiert, plausible\nAntworten zu geben, und wird beim Training oft eher für eine Vermutung\nbelohnt als für «weiss ich nicht» (OpenAI, Kalai et al., «Why Language\nModels Hallucinate», September 2025). Neuere Modelle halluzinieren\nseltener, aber nicht nie. Besonders anfällig sind: genaue Zahlen,\nZitate, Gesetzesartikel, Literaturangaben, Personen und Ereignisse nach\ndem Wissensstand. Gegenmittel im Alltag: Quellen verlangen und öffnen,\nZahlen mit dem Original vergleichen, bei wichtigen Aussagen ein zweites\nWerkzeug oder eine Fachperson fragen. Und: Eine sichere, flüssige\nFormulierung ist kein Hinweis auf Richtigkeit.<\/p>"}, "4. Die Faustregel für den Betrieb": {"kurz": "KI liefert den Entwurf, der Mensch prüft und entscheidet. Je teurer ein Fehler, desto genauer die Prüfung.", "einfacher": "<p>Denken Sie an einen Lernenden im ersten Jahr. Er darf Briefe\nvorbereiten, aber unterschreiben tut der Chef. Genauso mit KI. Bei einem\nGlückwunschschreiben genügt ein kurzer Blick. Bei einer Offerte prüfen\nSie Preise und Termine genau. Bei Lohn, Verträgen oder\nGesundheitsangaben lassen Sie die KI am besten ganz weg oder prüfen jede\nZeile.<\/p>", "vertiefen": "<p>In der EU verlangt der AI Act (Verordnung (EU) 2024/1689, Art. 4)\nseit dem 2. Februar 2025, dass Anbieter und Betreiber von KI-Systemen\nMassnahmen für ausreichende KI-Kompetenz ihres Personals treffen.\nSchweizer KMU sind betroffen, wenn sie KI-Systeme in der EU anbieten\noder deren Ergebnisse dort verwendet werden. In der Schweiz gibt es\n(Stand November 2026) kein eigenes KI-Gesetz; der Bundesrat hat am 12.\nFebruar 2025 entschieden, die KI-Konvention des Europarats zu\nratifizieren und das Recht punktuell anzupassen. Unabhängig davon gelten\nDatenschutz (revDSG), Vertrags- und Haftungsrecht: Verantwortlich\nbleibt, wer die Ergebnisse verwendet. Die Faustregel «KI entwirft,\nMensch entscheidet» ist darum auch rechtlich der sichere Weg. Dies ist\nkeine Rechtsberatung.<\/p>"}, "5. Beispiel aus einem KMU": {"kurz": "Die KI schreibt den Offerten-Text, die Zahlen kommen weiterhin aus der eigenen Kalkulation.", "einfacher": "<p>In der Schreinerei schreibt die KI nur den Teil der Offerte, der aus\nWorten besteht: Begrüssung, Beschreibung der Arbeit, Schlusssatz. Masse\nund Preise trägt die Projektleiterin selbst ein, so wie bisher. So wird\ndie Offerte schneller fertig, und bei den Zahlen gibt es kein neues\nRisiko.<\/p>", "vertiefen": "<p>Das Muster hinter dem Beispiel heisst «Trennung von Sprache und\nDaten»: Die KI übernimmt den sprachlichen Teil, alle verbindlichen\nAngaben (Preis, Menge, Termin, Konditionen) kommen aus einem geprüften\nSystem wie der Kalkulation oder dem ERP. Vorteil: Das Fehlerrisiko\nsteigt nicht, und die Zeitersparnis ist messbar (z. B. Minuten pro\nOfferte vorher und nachher). Ausnahmen: Wenn die KI Daten direkt aus dem\nSystem liest, braucht es eine Prüfung, ob die richtigen Felder\nübernommen werden, und Klarheit, welche Daten an den KI-Anbieter\nfliessen (Datenschutz, siehe Lektion 2). Hinweis: Das\nSchreinerei-Beispiel ist illustrativ, keine gemessene Fallstudie.<\/p>"}}</script>
+<script type="application/json" id="lernraum-daten">{
+ "stand": "2026-11-29",
+ "quelle": "ki-101 Lektion 1 inkl. Zusatztexte (freigegeben Rolf 21.11.2026)",
+ "videos": {
+  "v0": {
+   "datei": "media/ki101/ki101-v0-thomas",
+   "wer": "Thomas, Ihr Tutor",
+   "titel": "Begrüssung",
+   "skript": "Grüezi und herzlich willkommen in der KI-Academy von BLU BRAIN. Ich bin Thomas, Ihr Tutor. Ich begleite Sie durch diesen Kurs, beantworte Ihre Fragen und werde dabei nie ungeduldig, auch nicht beim zehnten Mal. Den Unterricht übernimmt Lea, Ihre Dozentin. Sie stellt jeden Abschnitt in einem kurzen Video vor. Danach lesen Sie den Text, und am Schluss der Lektion folgt ein kurzer Test. Unten am Bildschirm finden Sie Ihre Werkzeuge: Frage, Einfacher, Vertiefen, Notiz und Pause. Und in Ihrem Lernraum warten eine Tagesfrage, ein Blitz-Quiz und ein kleines Spiel. Keine Sorge, dort beisst niemand. Höchstens die Ampel wird ab und zu rot. Viel Freude beim Lernen!"
+  },
+  "1": {
+   "datei": "media/ki101/ki101-v1-lea",
+   "wer": "Lea, Ihre Dozentin",
+   "titel": "1. Was ist «KI» im Büroalltag?",
+   "skript": "Willkommen zur ersten Lektion. Ich bin Lea, Ihre Dozentin. Wenn heute von KI die Rede ist, meinen die meisten ein Sprachmodell, zum Beispiel ChatGPT, Claude oder Copilot. Ein Sprachmodell hat sehr viele Texte gesehen und dabei gelernt, welches Wort wahrscheinlich als nächstes folgt. So entstehen Briefe, Zusammenfassungen oder Übersetzungen. Wichtig ist: Das Modell weiss nichts im menschlichen Sinn. Es sucht nicht nach der richtigen Antwort, es schreibt die wahrscheinlichste. Darum klingt die Antwort fast immer gut. Ob sie stimmt, prüfen Sie. Mein Merksatz für diesen Abschnitt: Ein Sprachmodell formuliert, es weiss nichts. Bitte lesen Sie jetzt den Text zum Abschnitt."
+  },
+  "2": {
+   "datei": "media/ki101/ki101-v2-lea",
+   "wer": "Lea, Ihre Dozentin",
+   "titel": "2. Wo KI stark ist",
+   "skript": "Wo hilft Ihnen KI im Betrieb am meisten? Überall dort, wo Sprache die Hauptarbeit ist. Erstens bei Entwürfen: Briefe, Offerten-Texte, Stelleninserate oder Protokolle sind in Minuten statt Stunden vorbereitet. Zweitens beim Zusammenfassen: Aus einer langen, verärgerten Kundenmail werden drei Sätze, die zeigen, was der Kunde will. Drittens beim Umformulieren und Übersetzen, etwa wenn ein Text freundlicher oder einfacher werden soll. Und viertens bei Ideen, zum Beispiel für eine Checkliste zum Kundengespräch. Sie sparen Zeit beim Schreiben, die Entscheidung bleibt bei Ihnen. Merksatz: KI ist stark, wo Sie sonst tippen, kürzen oder umschreiben. Bitte lesen Sie jetzt den Text zum Abschnitt."
+  },
+  "3": {
+   "datei": "media/ki101/ki101-v3-lea",
+   "wer": "Lea, Ihre Dozentin",
+   "titel": "3. Wo KI schwach ist",
+   "skript": "Jetzt zur anderen Seite. Eine KI gibt fast nie zu, dass sie etwas nicht weiss. Fehlt ihr eine Angabe, erfindet sie oft eine, die echt aussieht: eine Zahl, eine Quelle, einen Gesetzesartikel. Das nennt man Halluzination. Zweitens kennt die KI Ihre Preise, Kunden und Abläufe nicht, solange Sie ihr diese nicht geben. Drittens haftet sie nicht. Was Sie weitergeben, verantworten Sie. Und viertens macht sie beim Rechnen und bei Logik in vielen Schritten mehr Fehler, als die sichere Sprache vermuten lässt. Eine flüssige Formulierung ist also kein Hinweis auf Richtigkeit. Merksatz: Jede Zahl und jede Quelle aus der KI wird vor dem Weitergeben nachgeschaut. Bitte lesen Sie jetzt den Text zum Abschnitt."
+  },
+  "4": {
+   "datei": "media/ki101/ki101-v4-lea",
+   "wer": "Lea, Ihre Dozentin",
+   "titel": "4. Die Faustregel für den Betrieb",
+   "skript": "Aus Stärken und Schwächen folgt eine einfache Faustregel. Denken Sie an einen Lernenden im ersten Jahr. Er darf Briefe vorbereiten, aber unterschreiben tut der Chef. Genauso arbeiten Sie mit KI. Bei einem Glückwunschschreiben genügt ein kurzer Blick. Bei einer Offerte prüfen Sie Preise und Termine genau. Bei Lohn, Verträgen oder Gesundheitsangaben lassen Sie die KI am besten ganz weg, oder Sie prüfen jede Zeile. Ein kleiner Fehler im Glückwunsch ist schnell korrigiert, ein Fehler im Lohn nicht. Je teurer ein Fehler wäre, desto genauer prüfen Sie. Merksatz: KI liefert den Entwurf, der Mensch prüft und entscheidet. Bitte lesen Sie jetzt den Text zum Abschnitt."
+  },
+  "5": {
+   "datei": "media/ki101/ki101-v5-lea",
+   "wer": "Lea, Ihre Dozentin",
+   "titel": "5. Beispiel aus einem KMU",
+   "skript": "Wie sieht das in der Praxis aus? Nehmen wir eine Schreinerei mit zwölf Mitarbeitenden. Sie lässt die Begleittexte ihrer Offerten von einer KI vorformulieren: Begrüssung, Beschreibung der Arbeit, Schlusssatz. Masse und Preise trägt die Projektleiterin weiterhin selbst aus der eigenen Kalkulation ein. So ist die Offerte schneller fertig, und bei den Zahlen entsteht kein neues Risiko. Das Muster dahinter heisst Trennung von Sprache und Daten. Die KI übernimmt die Worte, die verbindlichen Angaben kommen aus einem geprüften System. Das Beispiel dient der Veranschaulichung, es ist keine gemessene Fallstudie. Merksatz: Die Worte von der KI, die Zahlen aus Ihrer Kalkulation. Bitte lesen Sie jetzt den Text zum Abschnitt und machen Sie danach die Transferaufgabe und den Test."
+  }
+ },
+ "tagesfragen": [
+  {
+   "f": "Ein Sprachmodell schlägt seine Antworten in einer geprüften Datenbank nach.",
+   "r": false,
+   "e": "Es erzeugt die wahrscheinlichste Fortsetzung eines Textes. Nachschlagen tut es nicht."
+  },
+  {
+   "f": "Eine KI-Antwort kann überzeugend klingen und trotzdem falsch sein.",
+   "r": true,
+   "e": "Genau. Meistens ist die Antwort brauchbar, manchmal klingt sie gut und stimmt trotzdem nicht."
+  },
+  {
+   "f": "Wenn eine KI eine Quelle nennt, gibt es diese Quelle sicher.",
+   "r": false,
+   "e": "KI kann Quellen, Zahlen und Paragraphen erfinden («Halluzination»). Quelle öffnen und prüfen."
+  },
+  {
+   "f": "Ohne Zugriff auf Ihre Unterlagen kennt eine KI Ihre aktuellen Preise nicht.",
+   "r": true,
+   "e": "Richtig. Preise, Kunden und Abläufe kennt sie nur, wenn Sie ihr diese geben."
+  },
+  {
+   "f": "Für Fehler in einem Text, den Sie mit KI erstellt und verschickt haben, haftet der KI-Anbieter.",
+   "r": false,
+   "e": "KI haftet nicht. Was Sie weitergeben, verantworten Sie bzw. Ihr Betrieb."
+  },
+  {
+   "f": "Für den ersten Entwurf eines Kundenbriefs ist KI gut geeignet.",
+   "r": true,
+   "e": "Ja. Entwürfe gehören zu den grossen Stärken. Danach prüfen Sie und entscheiden."
+  },
+  {
+   "f": "Eine flüssige, sichere Formulierung zeigt, dass die Antwort stimmt.",
+   "r": false,
+   "e": "Eine sichere Sprache ist kein Hinweis auf Richtigkeit. Gerade erfundene Angaben klingen oft sehr echt."
+  },
+  {
+   "f": "Rechnen und Logik in vielen Schritten gehören zu den Stärken von Sprachmodellen.",
+   "r": false,
+   "e": "Hier sind Fehler häufiger, als die sichere Sprache vermuten lässt."
+  },
+  {
+   "f": "Je teurer ein Fehler wäre, desto genauer muss das KI-Ergebnis geprüft werden.",
+   "r": true,
+   "e": "Richtig. Beim Glückwunsch genügt ein kurzer Blick, bei der Offerte prüfen Sie Preise und Termine genau."
+  },
+  {
+   "f": "Eine Lohnabrechnung kann man ohne Kontrolle von der KI erstellen lassen.",
+   "r": false,
+   "e": "Lohn ist eine Aufgabe, bei der ein Fehler teuer und heikel ist. Ohne sorgfältige Prüfung ungeeignet."
+  },
+  {
+   "f": "KI kann lange E-Mails auf das Wesentliche zusammenfassen.",
+   "r": true,
+   "e": "Ja. Zusammenfassen und Ordnen ist eine typische Stärke."
+  },
+  {
+   "f": "«Halluzination» heisst: Die KI erfindet Angaben, die echt aussehen.",
+   "r": true,
+   "e": "Genau, zum Beispiel eine Telefonnummer, einen Paragraphen oder einen Preis."
+  },
+  {
+   "f": "Das Wissen eines Sprachmodells endet an einem Stichtag.",
+   "r": true,
+   "e": "Richtig. Neueres kennt es nur, wenn eine Websuche oder Ihre eigenen Dokumente angebunden sind."
+  },
+  {
+   "f": "Jedes KI-Tool nutzt automatisch aktuelle Quellen aus dem Internet.",
+   "r": false,
+   "e": "Manche Tools tun das, andere nicht. Prüfen Sie bei jedem Tool, ob es aktuelle Quellen nutzt und angibt."
+  },
+  {
+   "f": "Neuere KI-Modelle halluzinieren nie mehr.",
+   "r": false,
+   "e": "Sie halluzinieren seltener, aber nicht nie."
+  },
+  {
+   "f": "Im Schreinerei-Beispiel kommen Preise und Masse weiterhin aus der eigenen Kalkulation.",
+   "r": true,
+   "e": "Ja. Die KI schreibt die Worte, die Zahlen bleiben in menschlicher Hand."
+  },
+  {
+   "f": "KI eignet sich gut, um einen Text in einen freundlicheren Ton umzuschreiben.",
+   "r": true,
+   "e": "Richtig. Umformulieren und Ton anpassen ist eine Stärke."
+  },
+  {
+   "f": "Eine rechtliche Auskunft der KI kann man ungeprüft an Kunden weitergeben.",
+   "r": false,
+   "e": "Rechtliche Auskünfte sind heikel. Ohne sorgfältige Prüfung ungeeignet, und KI ist keine Rechtsberatung."
+  },
+  {
+   "f": "Aufgaben, bei denen ein Fehler schnell auffällt und wenig kostet, eignen sich gut für KI.",
+   "r": true,
+   "e": "Genau, zum Beispiel der Entwurf eines Briefs."
+  },
+  {
+   "f": "Bei einer «roten» Aufgabe ist es unbedenklich, Kunden- und Personendaten in die KI einzugeben.",
+   "r": false,
+   "e": "Rot heisst: nicht mit KI, oder nur ohne Personen- und Kundendaten."
+  },
+  {
+   "f": "Der EU AI Act verlangt seit dem 2. Februar 2025 Massnahmen für ausreichende KI-Kompetenz des Personals.",
+   "r": true,
+   "e": "Richtig, Art. 4 der Verordnung (EU) 2024/1689. Schweizer KMU sind betroffen, wenn sie KI in der EU anbieten oder Ergebnisse dort verwendet werden. Keine Rechtsberatung."
+  }
+ ],
+ "blitz": {
+  "1": [
+   {
+    "f": "Was ist mit «KI» im Büroalltag heute meistens gemeint?",
+    "a": [
+     "Sprachmodelle wie ChatGPT, Claude oder Copilot",
+     "Industrieroboter",
+     "Tabellenprogramme"
+    ],
+    "e": "Wenn heute von KI die Rede ist, sind meistens Sprachmodelle gemeint. Roboter sind ein anderes Thema."
+   },
+   {
+    "f": "Womit wurden Sprachmodelle trainiert?",
+    "a": [
+     "Mit sehr grossen Mengen Text",
+     "Nur mit den Daten ihres Nutzers",
+     "Nur mit Wörterbüchern"
+    ],
+    "e": "Sie haben sehr viele Texte gesehen und daraus gelernt, welches Wort wahrscheinlich als nächstes folgt."
+   },
+   {
+    "f": "Weiss eine KI, was in Ihren Ordnern steht?",
+    "a": [
+     "Nein, solange Sie es ihr nicht geben",
+     "Ja, sie schaut automatisch nach",
+     "Ja, sie errät es immer richtig"
+    ],
+    "e": "Ein Sprachmodell schaut nicht in Ihren Ordnern nach. Es schreibt, was am besten passt."
+   },
+   {
+    "f": "Was ist ein «Token»?",
+    "a": [
+     "Eine kleine Texteinheit, mit der das Modell rechnet",
+     "Ein Passwort für das KI-Tool",
+     "Eine Münze zum Bezahlen"
+    ],
+    "e": "Texte werden in kleine Einheiten zerlegt, die Tokens. Für jedes nächste Token berechnet das Modell eine Wahrscheinlichkeit."
+   },
+   {
+    "f": "Eine KI-Antwort klingt sehr gut. Was heisst das?",
+    "a": [
+     "Nur, dass sie gut formuliert ist",
+     "Dass sie sicher stimmt",
+     "Dass ein Experte sie geprüft hat"
+    ],
+    "e": "Die Antwort klingt fast immer gut, weil das Modell formuliert. Ob sie stimmt, prüfen Sie."
+   }
+  ],
+  "2": [
+   {
+    "f": "Welche Aufgabe passt am besten zu den Stärken von KI?",
+    "a": [
+     "Ein Stelleninserat entwerfen",
+     "Die Kasse zählen",
+     "Einen Vertrag unterschreiben"
+    ],
+    "e": "Entwürfe wie Briefe, Offerten-Texte oder Stelleninserate sind eine typische Stärke."
+   },
+   {
+    "f": "Eine verärgerte Kundenmail ist zwei Seiten lang. Wie hilft KI?",
+    "a": [
+     "Sie fasst zusammen, was der Kunde will, und schlägt eine Antwort vor",
+     "Sie schickt automatisch eine Entschuldigung",
+     "Sie löscht die Mail"
+    ],
+    "e": "Zusammenfassen und einen Antwortentwurf machen kann sie gut. Abschicken tun Sie, nach dem Lesen."
+   },
+   {
+    "f": "Wer entscheidet, ob der KI-Antwortvorschlag verschickt wird?",
+    "a": [
+     "Sie",
+     "Die KI",
+     "Der KI-Anbieter"
+    ],
+    "e": "Sie sparen Zeit beim Schreiben, die Entscheidung bleibt bei Ihnen."
+   },
+   {
+    "f": "Eine Feldstudie mit über 5'000 Kundendienst-Mitarbeitenden fand mit KI-Assistent im Schnitt …",
+    "a": [
+     "rund 14 % mehr gelöste Fälle pro Stunde",
+     "rund 140 % mehr gelöste Fälle pro Stunde",
+     "keinen Unterschied"
+    ],
+    "e": "Rund 14 %, bei Neulingen deutlich mehr, bei sehr Erfahrenen kaum (Brynjolfsson, Li, Raymond, NBER 2023)."
+   },
+   {
+    "f": "Was empfiehlt die Lektion, statt Studienwerten zu vertrauen?",
+    "a": [
+     "Im eigenen Betrieb vorher und nachher messen",
+     "Den höchsten Studienwert annehmen",
+     "Gar nicht messen"
+    ],
+    "e": "Ergebnisse aus grossen Callcentern lassen sich nicht eins zu eins auf zehn Personen übertragen. Selbst messen."
+   }
+  ],
+  "3": [
+   {
+    "f": "Was bedeutet «Halluzination» bei KI?",
+    "a": [
+     "Die KI erfindet Angaben, die echt aussehen",
+     "Die KI stürzt ab",
+     "Die KI antwortet in einer anderen Sprache"
+    ],
+    "e": "Fehlt ihr eine Angabe, erfindet sie oft eine: eine Telefonnummer, einen Paragraphen, einen Preis."
+   },
+   {
+    "f": "Welche Angaben sind besonders anfällig für Fehler?",
+    "a": [
+     "Genaue Zahlen, Zitate und Gesetzesartikel",
+     "Grussformeln",
+     "Satzzeichen"
+    ],
+    "e": "Besonders anfällig sind Zahlen, Zitate, Gesetzesartikel, Literaturangaben und Ereignisse nach dem Wissensstand."
+   },
+   {
+    "f": "Warum halluzinieren Sprachmodelle?",
+    "a": [
+     "Sie werden im Training eher für eine Vermutung belohnt als für «weiss ich nicht»",
+     "Sie lügen absichtlich",
+     "Das Internet ist zu langsam"
+    ],
+    "e": "Halluzinationen folgen aus der Funktionsweise (OpenAI, Kalai et al., September 2025). Böse Absicht steckt nicht dahinter."
+   },
+   {
+    "f": "Was ist ein gutes Gegenmittel im Alltag?",
+    "a": [
+     "Quellen verlangen und öffnen, Zahlen mit dem Original vergleichen",
+     "Die KI bitten, diesmal ehrlich zu sein",
+     "Die Antwort zweimal lesen und übernehmen"
+    ],
+    "e": "Prüfen heisst nachschauen: Quelle öffnen, Zahl vergleichen, bei Wichtigem eine Fachperson fragen."
+   },
+   {
+    "f": "Wo macht KI häufiger Fehler, als ihre sichere Sprache vermuten lässt?",
+    "a": [
+     "Beim Rechnen und bei Logik in vielen Schritten",
+     "Beim Umformulieren",
+     "Beim Kürzen"
+    ],
+    "e": "Umformulieren und Kürzen sind Stärken. Rechnen in vielen Schritten ist eine Schwäche."
+   }
+  ],
+  "4": [
+   {
+    "f": "Für welche Aufgabe genügt meist ein kurzer Blick auf den KI-Entwurf?",
+    "a": [
+     "Ein Glückwunschschreiben",
+     "Eine Lohnabrechnung",
+     "Eine rechtliche Auskunft"
+    ],
+    "e": "Ein Fehler im Glückwunsch fällt schnell auf und kostet wenig. Bei Lohn und Recht ist das anders."
+   },
+   {
+    "f": "Was prüfen Sie bei einer KI-Offerte besonders genau?",
+    "a": [
+     "Preise und Termine",
+     "Die Schriftart",
+     "Die Anrede"
+    ],
+    "e": "Preise und Termine sind verbindlich. Da wird jede Zahl geprüft."
+   },
+   {
+    "f": "Mit wem vergleicht die Lektion die KI?",
+    "a": [
+     "Mit einem Lernenden im ersten Jahr",
+     "Mit dem Chef",
+     "Mit einer Notarin"
+    ],
+    "e": "Er darf Briefe vorbereiten, unterschreiben tut der Chef. Genauso mit KI."
+   },
+   {
+    "f": "Seit wann verlangt der EU AI Act (Art. 4) Massnahmen für KI-Kompetenz?",
+    "a": [
+     "Seit dem 2. Februar 2025",
+     "Erst ab 2030",
+     "Gar nicht"
+    ],
+    "e": "Seit 2. Februar 2025 (Verordnung (EU) 2024/1689). Keine Rechtsberatung."
+   },
+   {
+    "f": "Gibt es in der Schweiz ein eigenes KI-Gesetz (Stand November 2026)?",
+    "a": [
+     "Nein, aber Datenschutz, Vertrags- und Haftungsrecht gelten",
+     "Ja, seit 2020",
+     "Nein, darum gelten keine Regeln"
+    ],
+    "e": "Kein eigenes KI-Gesetz, aber revDSG, Vertrags- und Haftungsrecht gelten. Verantwortlich bleibt, wer die Ergebnisse verwendet."
+   }
+  ],
+  "5": [
+   {
+    "f": "Was übernimmt die KI in der Schreinerei?",
+    "a": [
+     "Die Begleittexte der Offerten",
+     "Die Preise",
+     "Die Masse"
+    ],
+    "e": "Die KI schreibt nur den Teil, der aus Worten besteht: Begrüssung, Beschreibung, Schlusssatz."
+   },
+   {
+    "f": "Woher kommen Preise und Masse?",
+    "a": [
+     "Aus der eigenen Kalkulation",
+     "Von der KI geschätzt",
+     "Aus dem Internet"
+    ],
+    "e": "Die Projektleiterin trägt sie selbst aus der Kalkulation ein, so wie bisher."
+   },
+   {
+    "f": "Wie heisst das Muster hinter dem Beispiel?",
+    "a": [
+     "Trennung von Sprache und Daten",
+     "Alles automatisch",
+     "KI zuerst, Kontrolle später"
+    ],
+    "e": "Die KI übernimmt die Sprache, verbindliche Angaben kommen aus einem geprüften System."
+   },
+   {
+    "f": "Wie zeigen Sie die Zeitersparnis?",
+    "a": [
+     "Minuten pro Offerte vorher und nachher messen",
+     "Grob schätzen",
+     "Die KI fragen"
+    ],
+    "e": "Messen statt schätzen: Minuten pro Offerte vorher und nachher."
+   },
+   {
+    "f": "Was ist das Schreinerei-Beispiel?",
+    "a": [
+     "Ein illustratives Beispiel, keine gemessene Fallstudie",
+     "Eine geprüfte Fallstudie",
+     "Eine Werbung"
+    ],
+    "e": "Es dient der Veranschaulichung. Gemessene Fälle kommen in Stufe 2."
+   }
+  ]
+ },
+ "spiel": {
+  "titel": "Ampel-Spiel: Grün, Gelb oder Rot?",
+  "regel": "Ordnen Sie jede Aufgabe ein wie in der Transferaufgabe: Grün = KI-Entwurf, kurze Prüfung genügt. Gelb = KI hilft, aber Fakten einzeln prüfen. Rot = nicht mit KI, oder nur ohne Personen- und Kundendaten.",
+  "karten": [
+   {
+    "t": "Glückwunschkarte zum Firmenjubiläum eines Kunden entwerfen",
+    "l": "gruen",
+    "e": "Ein Fehler fällt schnell auf und kostet wenig. Kurzer Blick genügt."
+   },
+   {
+    "t": "Stelleninserat für eine Lehrstelle vorformulieren",
+    "l": "gruen",
+    "e": "Typischer Entwurf. Sie lesen ihn durch und passen ihn an."
+   },
+   {
+    "t": "Begleittext zur Offerte, Preise trägt die Projektleiterin selbst ein",
+    "l": "gruen",
+    "e": "Trennung von Sprache und Daten: Die Worte von der KI, die Zahlen aus der Kalkulation."
+   },
+   {
+    "t": "Eine Antwort in freundlicherem Ton umformulieren",
+    "l": "gruen",
+    "e": "Umformulieren ist eine Stärke. Kurz lesen, dann abschicken."
+   },
+   {
+    "t": "Zusammenfassung eines Fachartikels mit Zahlen für die Kundenzeitung",
+    "l": "gelb",
+    "e": "KI hilft beim Kürzen, aber jede Zahl wird mit dem Original verglichen."
+   },
+   {
+    "t": "Text über eine neue Gesetzesänderung für den Newsletter",
+    "l": "gelb",
+    "e": "Aktuelles und Gesetzesartikel sind anfällig für Fehler. Jede Angabe in der Quelle prüfen."
+   },
+   {
+    "t": "Produktbeschreibung mit technischen Massen",
+    "l": "gelb",
+    "e": "Text ja, aber Masse und technische Angaben einzeln prüfen."
+   },
+   {
+    "t": "Checkliste mit Fristen für den Jahresabschluss",
+    "l": "gelb",
+    "e": "Die Struktur hilft, aber Fristen sind Fakten. Jede Frist nachschauen."
+   },
+   {
+    "t": "Lohnabrechnung mit Namen und Löhnen der Mitarbeitenden",
+    "l": "rot",
+    "e": "Teuer, heikel und voller Personendaten. Nicht mit KI."
+   },
+   {
+    "t": "Kundenliste mit Adressen und Umsätzen in ein KI-Tool kopieren",
+    "l": "rot",
+    "e": "Kundendaten gehören nicht ungeprüft in ein KI-Tool. Mehr dazu in Lektion 2."
+   },
+   {
+    "t": "Verbindliche rechtliche Auskunft an einen Kunden",
+    "l": "rot",
+    "e": "KI haftet nicht und ist keine Rechtsberatung. Fehler wären teuer."
+   },
+   {
+    "t": "Schreiben mit Gesundheitsangaben einer Mitarbeiterin",
+    "l": "rot",
+    "e": "Gesundheitsangaben sind besonders heikle Personendaten. Nicht mit KI."
+   }
+  ]
+ }
+}</script>
+<script src="lernraum.js"></script>
 <script>
 const H="45538e8053c9e15efd35484c7403e686f8fe042fdf5b2b8635042b54bc8db2bd",A=[1, 1, 0, 2, 1],HILFE=JSON.parse(document.getElementById('terminal-hilfe').textContent);
 const ZIEL="Sie können erklären, wie ein Sprachmodell antwortet, kennen Stärken und Schwächen von KI und entscheiden, welche Aufgaben im Betrieb sich eignen.";
@@ -130,7 +624,7 @@ function wowaren(){const p=LS.get('pause');const box=$('#wowaren');if(!p){box.hi
  if(tage>7)h+='<blockquote><strong>Zur Auffrischung:</strong> '+MERK+'</blockquote>';
  h+='<button class="btn" id="weiter">Weiter bei: '+esc(secs[p.a-1].titel)+'</button>';box.innerHTML=h;box.hidden=false;
  $('#weiter').onclick=()=>{LS.del('pause');box.hidden=true;location.hash='a'+p.a;secs[p.a-1].el.scrollIntoView()}}
-function show(){$('#login').hidden=true;$('#kurs').hidden=false;$('#term').hidden=false;wowaren();upd();ladeQuiz()}
+function show(){$('#login').hidden=true;$('#kurs').hidden=false;$('#term').hidden=false;wowaren();upd();ladeQuiz();if(window.LR)LR.start()}
 const T={
  einfacher(){const s=secs[cur()],x=HILFE[s.titel];openP('<h3>Einfacher erklärt</h3><p class="muted">'+esc(s.titel)+'</p>'+(x?x.einfacher:'<p>Für diesen Abschnitt gibt es keine einfachere Fassung.</p>'))},
  vertiefen(){const s=secs[cur()],x=HILFE[s.titel];openP('<h3>Vertiefung</h3><p class="muted">'+esc(s.titel)+'</p>'+(x?x.vertiefen:'<p>Für diesen Abschnitt gibt es keine Vertiefung.</p>'))},
