@@ -10,8 +10,8 @@ const HINW='KI-Avatar, Figur und Stimme KI-generiert, keine reale Person.';
 
 /* ---------- Videos ---------- */
 function videoHTML(k,danach){const v=D.videos[k];if(!v)return'';
- return '<figure class="vid" data-k="'+k+'"><div class="vbox"><video controls preload="metadata" playsinline>'+
- '<source src="'+v.datei+'.mp4" type="video/mp4"><track kind="subtitles" srclang="de" label="Deutsch" src="'+v.datei+'.vtt" default></video></div>'+
+ return '<figure class="vid" data-k="'+k+'"><div class="vbox"><video controls preload="metadata" playsinline crossorigin="anonymous">'+
+ '<source src="'+v.mp4+'" type="video/mp4"><track kind="subtitles" srclang="de" label="Deutsch" src="'+v.vtt+'" default></video></div>'+
  '<figcaption><strong>'+esc(v.wer)+'</strong> · '+HINW+'</figcaption>'+
  (danach?'<p class="danach">'+esc(danach)+'</p>':'')+'</figure>'}
 function fallback(fig){const k=fig.dataset.k,v=D.videos[k];
