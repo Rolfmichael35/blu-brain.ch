@@ -55,6 +55,16 @@ a{color:var(--blue)}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
 section{padding-block:clamp(56px,8vw,104px)}
 .band{background:var(--band)}
+.gm .card .tag{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.gm-h{font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:12px}
+.gm-case>p{max-width:70ch}
+.gm-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0}
+.gm-figs figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.gm-figs figure.wide{grid-column:1/-1}
+.gm-figs img{width:100%;height:auto;display:block;border-radius:6px;background:#fff}
+.gm-figs figcaption{font-size:.9rem;color:var(--muted);margin-top:10px}
+@media (max-width:760px){.gm-figs{grid-template-columns:1fr}}
+
 .dark{background:var(--dark-band);color:var(--on-navy-2)}
 .dark h2,.dark h3{color:var(--on-navy)}
 .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
@@ -431,6 +441,7 @@ footer a{color:var(--muted)}
       <li><a href="#vorgehen">Vorgehen</a></li>
       <li><a href="#branchen">Branchen</a></li>
       <li><a href="#research">Marktanalyse</a></li>
+      <li><a href="#geschaeftsmodelle">Geschäftsmodelle</a></li>
       <li><a href="#preise">Preise</a></li>
       <li><a href="#datenschutz">Datenschutz</a></li>
       <li><a href="wissen.html">Wissen</a></li>
@@ -906,6 +917,32 @@ footer a{color:var(--muted)}
       <span><b>Anrechnung:</b> 50 % des Analysepreises auf einen KI-Quickcheck oder KI-Starter innert 3 Monaten</span>
     </div>
     <p class="lead" style="font-size:.9em">Jede Zahl mit Quelle und Stand, jedes KI-Ergebnis von Menschen geprüft. Keine Anlage-, Rechts- oder Steuerberatung. Alle Preise netto, exkl. MWST.</p>
+    <p style="margin-top:20px"><a class="btn" href="#erstgespraech">Kostenloses Erstgespräch (20 Min.)</a></p>
+  </div>
+</section>
+<section id="geschaeftsmodelle" class="gm">
+  <div class="wrap">
+    <p class="eyebrow">Die Königsklasse</p>
+    <h2>Entwicklung KI-gestützter Geschäftsmodelle</h2>
+    <p class="lead">Einzelne Abläufe mit KI zu beschleunigen ist der Anfang. Der grössere Hebel liegt im Geschäftsmodell selbst: Wer erstellt den Wert, wie erreicht er den Kunden, womit verdient das Unternehmen Geld? Wir entwickeln mit Ihnen KI-gestützte Geschäftsmodelle auf drei Wegen.</p>
+    <div class="grid g3">
+      <div class="card"><p class="tag">Weg 1</p><h3>Bestehendes Modell umbauen</h3><p>Ihre Wertschöpfung bleibt, die Arbeitsteilung ändert sich. Wir prüfen jeden Prozessschritt: Was erledigt die KI allein, was KI und Mensch gemeinsam, was bleibt beim Menschen. Ziel sind kürzere Durchlaufzeiten und mehr Kapazität bei gleichem Personal.</p></div>
+      <div class="card"><p class="tag">Weg 2</p><h3>Bestehendes Modell erweitern</h3><p>Neue Leistungen auf vorhandenem Wissen: digitale Kurse, Abos, Analysen, Beratungsprodukte. Was bisher nur im Kopf Ihrer Fachleute steckt, wird mit KI zu einem Angebot, das sich ohne proportional mehr Aufwand verkaufen lässt.</p></div>
+      <div class="card"><p class="tag">Weg 3</p><h3>Vollständig neu generieren</h3><p>Ein Geschäftsmodell, das von Anfang an für KI gebaut ist: kleine Führung, KI in allen Bereichen, Menschen dort, wo Urteil, Vertrauen und Verantwortung zählen. Wir entwerfen Organisation, Prozesse und Kennzahlen gemeinsam mit Ihnen.</p></div>
+    </div>
+
+    <div class="gm-case">
+      <p class="eyebrow" style="margin-top:56px">Mastercase: BLU BRAIN Campus</p>
+      <h3 class="gm-h">Wir haben es zuerst an uns selbst ausprobiert</h3>
+      <p>Den BLU BRAIN Campus mit Büchern, Webseite, Kursen und Marktanalysen haben wir als vollständig neues, KI-gestütztes Geschäftsmodell aufgebaut. Damit sind wir bei dieser Entwicklung ganz vorne mit dabei. Die Rolle des Menschen ist klar festgelegt: <b>Architekt</b> (entwirft den Bauplan), <b>Controller</b> (steuert über ein Dashboard) und <b>Qualitätsmanager</b> (Stichproben, Freigabe, Stopp).</p>
+      <div class="gm-figs">
+        <figure><a href="img/geschaeftsmodell-campus-wertschoepfung.jpg"><img src="img/geschaeftsmodell-campus-wertschoepfung.jpg" width="1200" height="1250" loading="lazy" alt="Wertschöpfung im BLU BRAIN Campus: 13 Prozesse in 5 Schritten. Von 60 Arbeitsschritten erledigt die KI 39 allein, 5 KI und Mensch gemeinsam, 16 der Mensch."></a><figcaption><b>Wer macht was?</b> 39 von 60 Arbeitsschritten erledigt die KI allein. Zuordnung durch den Autor, nicht unabhängig gemessen.</figcaption></figure>
+        <figure><a href="img/geschaeftsmodell-campus-organigramm.jpg"><img src="img/geschaeftsmodell-campus-organigramm.jpg" width="1200" height="812" loading="lazy" alt="Organigramm des BLU BRAIN Campus: ein Mensch in der Geschäftsleitung, sechs Bereiche mit 24 Funktionen, davon 11 KI autonom, 7 KI und Mensch, 6 Mensch allein."></a><figcaption><b>Organisation:</b> ein Mensch in der Geschäftsleitung, sechs Bereiche, 24 Funktionen.</figcaption></figure>
+        <figure class="wide"><a href="img/geschaeftsmodell-campus-vs-klassisch.jpg"><img src="img/geschaeftsmodell-campus-vs-klassisch.jpg" width="1200" height="937" loading="lazy" alt="Vergleich Campus gegen klassischen Aufbau: zum Beispiel Fachbuch 7 Tage statt 4 bis 9 Monate, Webseite am selben Tag statt 4 bis 8 Wochen, 1 Person statt 6 bis 10."></a><figcaption><b>Campus gegen klassischen Aufbau.</b> Campus-Werte gemessen vom 29.10. bis 30.11.2026. Die klassischen Werte sind Schätzungen des Autors.</figcaption></figure>
+      </div>
+      <div class="guarantee"><p><b>Ehrlich gesagt:</b> Die Zahlen zeigen Tempo und Aufwand beim Aufbau. Der Kundennutzen ist noch nicht gemessen, Reichweite und Vertrauen wachsen nicht schneller als bei anderen. Prüfen und Entscheiden bleiben beim Menschen. Mehr dazu im kommenden Band 5 «Der KI-Unternehmer» der Reihe «KMU-Champions mit KI».</p></div>
+    </div>
+    <p style="margin-top:24px">Umfang und Preis legen wir nach dem Erstgespräch gemeinsam fest, als <a href="#preise">KI-Individualpaket</a>.</p>
     <p style="margin-top:20px"><a class="btn" href="#erstgespraech">Kostenloses Erstgespräch (20 Min.)</a></p>
   </div>
 </section>
