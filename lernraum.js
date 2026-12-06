@@ -10,15 +10,21 @@ const HINW='KI-Avatar, Figur und Stimme KI-generiert, keine reale Person.';
 
 /* ---------- Videos ---------- */
 function videoHTML(k,danach){const v=D.videos[k];if(!v)return'';
- return '<figure class="vid" data-k="'+k+'"><div class="vbox"><video controls preload="metadata" playsinline crossorigin="anonymous">'+
+ return '<figure class="vid" data-k="'+k+'"><div class="vbox"><video controls preload="metadata" playsinline crossorigin="anonymous"'+(poster(v.mp4)?' poster="'+poster(v.mp4)+'"':'')+'>'+
  '<source src="'+v.mp4+'" type="video/mp4"><track kind="subtitles" srclang="de" label="Deutsch" src="'+v.vtt+'" default></video></div>'+
  '<figcaption><strong>'+esc(v.wer)+'</strong> · '+HINW+'</figcaption>'+
  (danach?'<p class="danach">'+esc(danach)+'</p>':'')+'</figure>'}
+/* Vorschaubild = erstes Bild des Videos (Cloudinary so_0), kein #t= in der Adresse */
+function poster(u){return /\/video\/upload\//.test(u||'')?u.replace('/video/upload/','/video/upload/so_0/').replace(/\.mp4(\?.*)?$/,'.jpg'):''}
+/* Videos beginnen immer bei 0:00 (auch nach Zurück-Navigation); Fortsetzen nur, wenn der Nutzer selbst spult */
+function startBeiNull(vid){vid.addEventListener('loadedmetadata',()=>{if(vid.paused&&vid.currentTime>0)vid.currentTime=0},{once:true});
+ if(vid.readyState>0&&vid.paused&&vid.currentTime>0)vid.currentTime=0}
+window.addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('video').forEach(v=>{if(v.paused)v.currentTime=0})});
 function fallback(fig){const k=fig.dataset.k,v=D.videos[k];
  fig.querySelector('.vbox').innerHTML='<div class="vph"><div class="vph-in"><span class="ava">'+(k==='v0'?'T':'L')+'</span><div><strong>Video folgt in Kürze</strong><br><span class="muted">'+esc(v.wer)+' · '+esc(v.titel)+'</span></div></div>'+
  '<details><summary>Text zum Video lesen</summary><p>'+esc(v.skript||'')+'</p></details></div>'}
 function wireVideos(root){root.querySelectorAll('figure.vid').forEach(fig=>{const s=fig.querySelector('source');if(!s)return;
- s.addEventListener('error',()=>fallback(fig));const vid=fig.querySelector('video');vid.addEventListener('error',()=>fallback(fig));
+ s.addEventListener('error',()=>fallback(fig));const vid=fig.querySelector('video');vid.addEventListener('error',()=>fallback(fig));startBeiNull(vid);
  if(location.protocol!=='http:'&&location.protocol!=='https:')fallback(fig)})}
 function setzeLektionsVideos(){document.querySelectorAll('.vslot').forEach(el=>{const k=el.dataset.v;
  el.innerHTML=videoHTML(k,k==='5'?'Bitte lesen Sie jetzt den Text zum Abschnitt und machen Sie danach die Transferaufgabe und den Test.':'Bitte lesen Sie jetzt den Text zum Abschnitt.')});wireVideos(document)}

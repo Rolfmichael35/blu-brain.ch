@@ -44,6 +44,12 @@ a{color:var(--acc)}footer{margin-top:40px;color:var(--muted);font-size:.85rem}[h
 .ab.gruen{background:#7FD99A}.ab.gelb{background:#F2D27A}.ab.rot{background:#FF9C8F}.ab:disabled{opacity:.45;cursor:default}.ab.sel{opacity:1;border-color:#fff}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--gold);color:#12233F;padding:10px 18px;border-radius:999px;font-weight:600;z-index:20}
 .hinweis{border-left:4px solid var(--gold);padding:.3em .9em;color:var(--muted);font-size:.92rem}
+.tfh{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}.tfh th,.tfh td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.tfh th{background:#0F1D36}
+.am{display:inline-block;border-radius:4px;padding:0 6px;font-size:.8rem;font-weight:600;color:#12233F}.am.g{background:#7FD99A}.am.y{background:#F2D27A}.am.r{background:#FF9C8F}
+.tfbsp{margin:12px 0}.tfbsp summary{cursor:pointer;color:var(--acc);font-weight:600}.tfbsp .tfh{display:block;overflow-x:auto}
+.tfz{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#0F1D36}.tfz h3{margin:0 0 6px;font-size:1rem;color:var(--gold)}
+.tfz label{cursor:default;font-size:.9rem;color:var(--muted)}.tfz input,.tfz select{margin-top:2px}.tfz select{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#12233F;color:var(--txt);width:100%}
+.tf-done{font-size:1.05rem;margin-top:10px}
 </style></head><body><div class="wrap">
 <div class="eyebrow">BLU BRAIN · KI-Academy · Lernbereich</div>
 <section id="login"><h1>Willkommen im Lernbereich</h1>
@@ -116,14 +122,29 @@ von einer KI vorformulieren. Preise und Masse trägt weiterhin die
 Projektleiterin aus der eigenen Kalkulation ein. Der Text ist schneller
 fertig, die Zahlen bleiben in menschlicher Hand. <em>(Illustratives
 Beispiel, keine gemessene Fallstudie.)</em></p>
-<h2 id="transferaufgabe-10-minuten">6. Transferaufgabe (10 Minuten)</h2>
-<p>Notieren Sie drei Aufgaben aus Ihrer Woche. Ordnen Sie jede ein: -
-<strong>Grün:</strong> KI-Entwurf, kurze Prüfung genügt -
-<strong>Gelb:</strong> KI hilft, aber Fakten müssen einzeln geprüft
-werden - <strong>Rot:</strong> nicht mit KI, oder nur ohne Personen- und
-Kundendaten</p>
-<p>Diese Liste brauchen Sie in Lektion 2 (Sicherer Umgang mit
-Daten).</p>
+<h2 id="transferaufgabe-10-minuten">6. Transferaufgabe: KI in Ihrem Betrieb (ca. 10 Minuten)</h2>
+<div class="card tfa">
+<p><strong>Ziel:</strong> Sie haben am Schluss eine kurze Liste mit drei Arbeiten aus Ihrer Woche, jede mit Ampel: Grün, Gelb oder Rot.</p>
+<p><strong>Wo:</strong> Schreiben Sie direkt in die Felder unten. Kein Papier, kein eigenes Dokument nötig. Ihre Eingaben bleiben in diesem Browser gespeichert, auch wenn Sie die Seite schliessen. Mit «Als Text herunterladen» erhalten Sie alles als Textdatei.</p>
+<p><strong>So füllen Sie es aus (je Arbeit ein Block):</strong></p>
+<table class="tfh"><tr><th>Feld</th><th>Was hinein gehört</th></tr>
+<tr><td>Tätigkeit</td><td>Eine Arbeit, die regelmässig vorkommt</td></tr>
+<tr><td>Wie oft / wie lange</td><td>z. B. «täglich, 30 Min.»</td></tr>
+<tr><td>Was die KI tun könnte</td><td>Ein Satz</td></tr>
+<tr><td>Ampel</td><td><span class="am g">Grün</span> KI-Entwurf, kurze Prüfung genügt · <span class="am y">Gelb</span> KI hilft, aber Fakten einzeln prüfen · <span class="am r">Rot</span> nicht mit KI, oder nur ohne Personen- und Kundendaten</td></tr>
+<tr><td>Was ich prüfen muss</td><td>Ein Satz (z. B. Zahlen, Datenschutz, Fehler)</td></tr></table>
+<details class="tfbsp"><summary>Beispiel ansehen (Schreinerei, 12 Mitarbeitende)</summary>
+<table class="tfh"><tr><th>Tätigkeit</th><th>Wie oft / wie lange</th><th>Was die KI tun könnte</th><th>Ampel</th><th>Was ich prüfen muss</th></tr>
+<tr><td>Begleittext zur Offerte</td><td>5× pro Woche, je 20 Min.</td><td>Begrüssung, Arbeitsbeschreibung und Schlusssatz aus Stichworten vorformulieren</td><td><span class="am g">Grün</span></td><td>Masse und Preise trage ich selbst aus der Kalkulation ein</td></tr>
+<tr><td>Kundenmails beantworten</td><td>täglich, 30 Min.</td><td>Antwortvorschlag formulieren</td><td><span class="am y">Gelb</span></td><td>Termine und Zusagen einzeln prüfen; keine Kundendaten in Gratis-Tools</td></tr>
+<tr><td>Lohnabrechnung</td><td>1× pro Monat, 2 Std.</td><td>Nichts, höchstens Begleitmail an den Treuhänder ohne Namen</td><td><span class="am r">Rot</span></td><td>Bleibt beim Treuhänder; Fehler wären teuer und heikel</td></tr></table>
+<p class="muted">Illustratives Beispiel, keine gemessene Fallstudie.</p></details>
+<div id="tf-felder"></div>
+<div class="navraum"><button class="btn" type="button" id="tf-save">Speichern</button><button class="btn btn2" type="button" id="tf-dl">Als Text herunterladen</button><button class="btn btn2" type="button" id="tf-pruef">Antwort prüfen lassen</button></div>
+<p class="muted" id="tf-status" aria-live="polite"></p>
+<label class="tf-done"><input type="checkbox" id="tf-erledigt"> <strong>Erledigt</strong></label>
+<p><strong>Fertig?</strong> Setzen Sie das Häkchen «Erledigt». Ihre Liste brauchen Sie wieder in Lektion 2 (Sicherer Umgang mit Daten).</p>
+</div>
 </main>
 <section id="test" data-art="test"><h2 id="test-h">Test zu Lektion 1</h2><p class="muted">Bestanden ab 80 % (mindestens 4 von 5 richtig). Ihre Antworten bleiben in diesem Browser gespeichert.</p>
 <form id="quiz" class="card"><fieldset><legend>1. Wie kommt ein Sprachmodell zu seiner Antwort?</legend><label><input type="radio" name="q0" value="0"> Es schlägt die Antwort in einer geprüften Datenbank nach</label><label><input type="radio" name="q0" value="1"> Es erzeugt die wahrscheinlichste Fortsetzung eines Textes</label><label><input type="radio" name="q0" value="2"> Es fragt im Hintergrund einen Experten</label></fieldset><fieldset><legend>2. Eine KI nennt Ihnen einen Gesetzesartikel mit Nummer. Was tun Sie?</legend><label><input type="radio" name="q1" value="0"> Direkt in die Kundenmail übernehmen</label><label><input type="radio" name="q1" value="1"> In der Originalquelle nachprüfen, bevor Sie ihn verwenden</label><label><input type="radio" name="q1" value="2"> Die KI fragen, ob sie sicher ist, und dann übernehmen</label></fieldset><fieldset><legend>3. Wofür eignet sich KI im Büro besonders gut?</legend><label><input type="radio" name="q2" value="0"> Einen ersten Entwurf eines Kundenbriefs schreiben</label><label><input type="radio" name="q2" value="1"> Die Lohnabrechnung ohne Kontrolle erstellen</label><label><input type="radio" name="q2" value="2"> Verbindliche Rechtsauskünfte geben</label></fieldset><fieldset><legend>4. Wer trägt die Verantwortung für einen Text, den Sie mit KI erstellt und verschickt haben?</legend><label><input type="radio" name="q3" value="0"> Der Anbieter der KI</label><label><input type="radio" name="q3" value="1"> Niemand, weil die KI ihn geschrieben hat</label><label><input type="radio" name="q3" value="2"> Sie bzw. Ihr Betrieb</label></fieldset><fieldset><legend>5. Welche Faustregel gilt im Betrieb?</legend><label><input type="radio" name="q4" value="0"> KI entscheidet, der Mensch führt aus</label><label><input type="radio" name="q4" value="1"> KI liefert den Entwurf, der Mensch prüft und entscheidet</label><label><input type="radio" name="q4" value="2"> KI nur nutzen, wenn niemand es merkt</label></fieldset><button class="btn" type="submit">Auswerten</button><p id="res" aria-live="polite"></p></form></section>
@@ -162,36 +183,36 @@ Daten).</p>
    "wer": "Lea, Ihre Dozentin",
    "titel": "1. Was ist «KI» im Büroalltag?",
    "skript": "Willkommen zur ersten Lektion. Ich bin Lea, Ihre Dozentin. Wenn heute von KI die Rede ist, meinen die meisten ein Sprachmodell, zum Beispiel ChatGPT, Claude oder Copilot. Ein Sprachmodell hat sehr viele Texte gesehen und dabei gelernt, welches Wort wahrscheinlich als nächstes folgt. So entstehen Briefe, Zusammenfassungen oder Übersetzungen. Wichtig ist: Das Modell weiss nichts im menschlichen Sinn. Es sucht nicht nach der richtigen Antwort, es schreibt die wahrscheinlichste. Darum klingt die Antwort fast immer gut. Ob sie stimmt, prüfen Sie. Mein Merksatz für diesen Abschnitt: Ein Sprachmodell formuliert, es weiss nichts. Bitte lesen Sie jetzt den Text zum Abschnitt.",
-   "mp4": "https://res.cloudinary.com/vld4xicg/video/upload/v1796050908/ki101/ki101-v1-lea.mp4",
-   "vtt": "https://res.cloudinary.com/vld4xicg/raw/upload/v1796050909/ki101/ki101-v1-lea.vtt"
+   "mp4": "https://res.cloudinary.com/vld4xicg/video/upload/v1796555103/ki101/ki101-v1-lea-2026-12-06.mp4",
+   "vtt": "https://res.cloudinary.com/vld4xicg/raw/upload/v1796555111/ki101/ki101-v1-lea-2026-12-06.vtt"
   },
   "2": {
    "wer": "Lea, Ihre Dozentin",
    "titel": "2. Wo KI stark ist",
    "skript": "Wo hilft Ihnen KI im Betrieb am meisten? Überall dort, wo Sprache die Hauptarbeit ist. Erstens bei Entwürfen: Briefe, Offerten-Texte, Stelleninserate oder Protokolle sind in Minuten statt Stunden vorbereitet. Zweitens beim Zusammenfassen: Aus einer langen, verärgerten Kundenmail werden drei Sätze, die zeigen, was der Kunde will. Drittens beim Umformulieren und Übersetzen, etwa wenn ein Text freundlicher oder einfacher werden soll. Und viertens bei Ideen, zum Beispiel für eine Checkliste zum Kundengespräch. Sie sparen Zeit beim Schreiben, die Entscheidung bleibt bei Ihnen. Merksatz: KI ist stark, wo Sie sonst tippen, kürzen oder umschreiben. Bitte lesen Sie jetzt den Text zum Abschnitt.",
-   "mp4": "https://res.cloudinary.com/vld4xicg/video/upload/v1796050910/ki101/ki101-v2-lea.mp4",
-   "vtt": "https://res.cloudinary.com/vld4xicg/raw/upload/v1796050913/ki101/ki101-v2-lea.vtt"
+   "mp4": "https://res.cloudinary.com/vld4xicg/video/upload/v1796558296/ki101/ki101-v2-lea-2026-12-06.mp4",
+   "vtt": "https://res.cloudinary.com/vld4xicg/raw/upload/v1796558297/ki101/ki101-v2-lea-2026-12-06.vtt"
   },
   "3": {
    "wer": "Lea, Ihre Dozentin",
    "titel": "3. Wo KI schwach ist",
    "skript": "Jetzt zur anderen Seite. Eine KI gibt fast nie zu, dass sie etwas nicht weiss. Fehlt ihr eine Angabe, erfindet sie oft eine, die echt aussieht: eine Zahl, eine Quelle, einen Gesetzesartikel. Das nennt man Halluzination. Zweitens kennt die KI Ihre Preise, Kunden und Abläufe nicht, solange Sie ihr diese nicht geben. Drittens haftet sie nicht. Was Sie weitergeben, verantworten Sie. Und viertens macht sie beim Rechnen und bei Logik in vielen Schritten mehr Fehler, als die sichere Sprache vermuten lässt. Eine flüssige Formulierung ist also kein Hinweis auf Richtigkeit. Merksatz: Jede Zahl und jede Quelle aus der KI wird vor dem Weitergeben nachgeschaut. Bitte lesen Sie jetzt den Text zum Abschnitt.",
-   "mp4": "https://res.cloudinary.com/vld4xicg/video/upload/v1796050914/ki101/ki101-v3-lea.mp4",
-   "vtt": "https://res.cloudinary.com/vld4xicg/raw/upload/v1796050921/ki101/ki101-v3-lea.vtt"
+   "mp4": "https://res.cloudinary.com/vld4xicg/video/upload/v1796561300/ki101/ki101-v3-lea-2026-12-06.mp4",
+   "vtt": "https://res.cloudinary.com/vld4xicg/raw/upload/v1796561301/ki101/ki101-v3-lea-2026-12-06.vtt"
   },
   "4": {
    "wer": "Lea, Ihre Dozentin",
    "titel": "4. Die Faustregel für den Betrieb",
    "skript": "Aus Stärken und Schwächen folgt eine einfache Faustregel. Denken Sie an einen Lernenden im ersten Jahr. Er darf Briefe vorbereiten, aber unterschreiben tut der Chef. Genauso arbeiten Sie mit KI. Bei einem Glückwunschschreiben genügt ein kurzer Blick. Bei einer Offerte prüfen Sie Preise und Termine genau. Bei Lohn, Verträgen oder Gesundheitsangaben lassen Sie die KI am besten ganz weg, oder Sie prüfen jede Zeile. Ein kleiner Fehler im Glückwunsch ist schnell korrigiert, ein Fehler im Lohn nicht. Je teurer ein Fehler wäre, desto genauer prüfen Sie. Merksatz: KI liefert den Entwurf, der Mensch prüft und entscheidet. Bitte lesen Sie jetzt den Text zum Abschnitt.",
-   "mp4": "https://res.cloudinary.com/vld4xicg/video/upload/v1796050922/ki101/ki101-v4-lea.mp4",
-   "vtt": "https://res.cloudinary.com/vld4xicg/raw/upload/v1796050926/ki101/ki101-v4-lea.vtt"
+   "mp4": "https://res.cloudinary.com/vld4xicg/video/upload/v1796564115/ki101/ki101-v4-lea-2026-12-06.mp4",
+   "vtt": "https://res.cloudinary.com/vld4xicg/raw/upload/v1796564117/ki101/ki101-v4-lea-2026-12-06.vtt"
   },
   "5": {
    "wer": "Lea, Ihre Dozentin",
    "titel": "5. Beispiel aus einem KMU",
    "skript": "Wie sieht das in der Praxis aus? Nehmen wir eine Schreinerei mit zwölf Mitarbeitenden. Sie lässt die Begleittexte ihrer Offerten von einer KI vorformulieren: Begrüssung, Beschreibung der Arbeit, Schlusssatz. Masse und Preise trägt die Projektleiterin weiterhin selbst aus der eigenen Kalkulation ein. So ist die Offerte schneller fertig, und bei den Zahlen entsteht kein neues Risiko. Das Muster dahinter heisst Trennung von Sprache und Daten. Die KI übernimmt die Worte, die verbindlichen Angaben kommen aus einem geprüften System. Das Beispiel dient der Veranschaulichung, es ist keine gemessene Fallstudie. Merksatz: Die Worte von der KI, die Zahlen aus Ihrer Kalkulation. Bitte lesen Sie jetzt den Text zum Abschnitt und machen Sie danach die Transferaufgabe und den Test.",
-   "mp4": "https://res.cloudinary.com/vld4xicg/video/upload/v1796050928/ki101/ki101-v5-lea.mp4",
-   "vtt": "https://res.cloudinary.com/vld4xicg/raw/upload/v1796050929/ki101/ki101-v5-lea.vtt"
+   "mp4": "https://res.cloudinary.com/vld4xicg/video/upload/v1796567014/ki101/ki101-v5-lea-2026-12-06.mp4",
+   "vtt": "https://res.cloudinary.com/vld4xicg/raw/upload/v1796567015/ki101/ki101-v5-lea-2026-12-06.vtt"
   }
  },
  "tagesfragen": [
@@ -605,7 +626,7 @@ Daten).</p>
   ]
  }
 }</script>
-<script src="lernraum.js?v=2"></script>
+<script src="lernraum.js?v=3"></script>
 <script>
 const H="45538e8053c9e15efd35484c7403e686f8fe042fdf5b2b8635042b54bc8db2bd",A=[1, 1, 0, 2, 1],HILFE=JSON.parse(document.getElementById('terminal-hilfe').textContent);
 const ZIEL="Sie können erklären, wie ein Sprachmodell antwortet, kennen Stärken und Schwächen von KI und entscheiden, welche Aufgaben im Betrieb sich eignen.";
@@ -651,4 +672,22 @@ async function check(){const v=$('#code').value.trim().toUpperCase();if(await sh
 $('#go').onclick=check;$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
 $('#quiz').onsubmit=e=>{e.preventDefault();let r=0;A.forEach((a,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');if(s&&+s.value===a)r++});
  const p=$('#res'),ok=r>=4;p.className=ok?'ok':'bad';p.textContent=ok?`Bestanden: ${r} von 5 richtig. Weiter mit Lektion 2, sobald sie freigeschaltet ist.`:`${r} von 5 richtig. Bitte die Lektion nochmals lesen und erneut versuchen.`};
-</script></body></html>
+</script><script>
+/* Transferaufgabe Lektion 1: 3 Blöcke mit festen Feldern, Speicher localStorage ki101-transfer-l1 */
+(function(){const K='ki101-transfer-l1',F=[['t','Tätigkeit','z. B. Offerten schreiben'],['o','Wie oft / wie lange','z. B. täglich, 30 Min.'],['k','Was die KI tun könnte','ein Satz'],['a','Ampel',''],['p','Was ich prüfen muss','ein Satz']];
+const box=document.getElementById('tf-felder');if(!box)return;
+const ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};let d=ld();d.z=d.z||[{},{},{}];
+const e=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+box.innerHTML=d.z.map((z,i)=>'<div class="tfz"><h3>Arbeit '+(i+1)+'</h3>'+F.map(f=>'<label>'+f[1]+(f[0]==='a'?'<select data-i="'+i+'" data-f="a"><option value="">bitte wählen</option>'+['Grün','Gelb','Rot'].map(x=>'<option'+(z.a===x?' selected':'')+'>'+x+'</option>').join('')+'</select>':'<input type="text" data-i="'+i+'" data-f="'+f[0]+'" placeholder="'+e(f[2])+'" value="'+e(z[f[0]])+'">')+'</label>').join('')+'</div>').join('');
+const st=document.getElementById('tf-status'),cb=document.getElementById('tf-erledigt');cb.checked=!!d.erledigt;
+function lesen(){box.querySelectorAll('[data-f]').forEach(x=>{d.z[+x.dataset.i][x.dataset.f]=x.value.trim()});d.erledigt=cb.checked}
+function speichern(msg){lesen();d.stand=new Date().toISOString();try{localStorage.setItem(K,JSON.stringify(d));if(msg)st.textContent='Gespeichert in diesem Browser.'}catch(x){st.textContent='Speichern nicht möglich (privater Modus?). Bitte «Als Text herunterladen» nutzen.'}}
+let tm;box.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>speichern(false),600)});box.addEventListener('change',()=>speichern(false));
+cb.onchange=()=>{speichern(false);st.textContent=cb.checked?'Als erledigt markiert. Bis Lektion 2!':''};
+document.getElementById('tf-save').onclick=()=>speichern(true);
+function text(){lesen();return 'BLU BRAIN KI-Academy · ki-101 · Lektion 1\nTransferaufgabe: KI in Ihrem Betrieb\nStand: '+new Date().toLocaleString('de-CH')+'\n\n'+d.z.map((z,i)=>'Arbeit '+(i+1)+'\n'+F.map(f=>'  '+f[1]+': '+(z[f[0]]||'-')).join('\n')).join('\n\n')+'\n\nErledigt: '+(d.erledigt?'ja':'nein')+'\n'}
+document.getElementById('tf-dl').onclick=()=>{speichern(false);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/plain;charset=utf-8'}));a.download='ki101-transferaufgabe-lektion1.txt';document.body.appendChild(a);a.click();a.remove();st.textContent='Textdatei heruntergeladen.'};
+document.getElementById('tf-pruef').onclick=()=>{speichern(false);const b=document.querySelector('#term [data-t=frage]');if(!b)return;b.click();const q=document.getElementById('fq');if(q)q.value='Bitte prüfen Sie meine Transferaufgabe (Lektion 1):\n\n'+d.z.map((z,i)=>(i+1)+'. '+(z.t||'-')+' | '+(z.o||'-')+' | '+(z.k||'-')+' | '+(z.a||'-')+' | '+(z.p||'-')).join('\n')};
+})();
+</script>
+</body></html>
